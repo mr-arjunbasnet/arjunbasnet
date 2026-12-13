@@ -142,6 +142,11 @@ export type BlogCluster =
 export interface BlogPostMeta {
   slug: Slug;
   title: string;
+  /**
+   * Optional <title> when `title` is long. Google truncates titles at ~600px;
+   * past ~65 characters the end of the title is lost.
+   */
+  seoTitle?: string;
   /** 150–160 chars; doubles as the meta description. */
   description: string;
   publishedAt: string;

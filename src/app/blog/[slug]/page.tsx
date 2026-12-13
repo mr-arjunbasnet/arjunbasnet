@@ -40,7 +40,7 @@ export async function generateMetadata({
 
   return buildMetadata({
     titleAbsolute: true,
-    title: post.meta.title,
+    title: post.meta.seoTitle ?? post.meta.title,
     description: post.meta.description,
     path: `/blog/${slug}`,
     keywords: post.meta.keywords,
