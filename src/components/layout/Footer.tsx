@@ -28,7 +28,11 @@ const item = "text-sm text-lavender/85 transition-colors hover:text-white break-
 
 export default function Footer() {
   return (
-    <footer className="night mt-auto rounded-t-[28px]">
+    // mt-auto lives on the wrapper so the footer itself can overlap the
+    // section above by its corner radius: the rounded corners then show that
+    // section (e.g. the gradient CTA band) instead of the white page behind it.
+    <div className="mt-auto">
+    <footer className="night relative z-10 -mt-[28px] rounded-t-[28px]">
       <div className="mx-auto max-w-6xl px-6 pt-16 pb-32 md:pb-10">
         <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-[1.25fr_1fr_0.9fr_0.95fr_1.5fr] [&>*]:min-w-0">
           {/* Brand */}
@@ -94,5 +98,6 @@ export default function Footer() {
         </div>
       </div>
     </footer>
+    </div>
   );
 }
