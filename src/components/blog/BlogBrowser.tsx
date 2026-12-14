@@ -59,7 +59,7 @@ export default function BlogBrowser({ items, categories, archives }: BlogBrowser
           </p>
           <div role="group" aria-labelledby="blog-category-label" className="flex flex-wrap gap-2">
             <button type="button" aria-pressed={category === ALL} onClick={() => setCategory(ALL)} className={chip(category === ALL)}>
-              All <span className="opacity-70">{items.length}</span>
+              All <span className="font-normal">{items.length}</span>
             </button>
             {categories.map((c) => (
               <button
@@ -69,7 +69,7 @@ export default function BlogBrowser({ items, categories, archives }: BlogBrowser
                 onClick={() => setCategory(c.id)}
                 className={chip(category === c.id)}
               >
-                {c.label} <span className="opacity-70">{c.count}</span>
+                {c.label} <span className="font-normal">{c.count}</span>
               </button>
             ))}
           </div>

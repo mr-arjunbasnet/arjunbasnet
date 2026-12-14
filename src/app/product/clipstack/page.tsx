@@ -209,7 +209,7 @@ export default function ClipStackPage() {
                   {mockRows.map((r) => (
                     <div key={r.t} className={`flex items-start gap-2.5 rounded-[12px] px-2.5 py-2 ${r.sel ? "bg-primary text-primary-fg" : ""}`}>
                       <div className="grid h-[34px] w-[34px] flex-none place-items-center rounded-lg text-[13px]" style={{ background: r.swatch ?? "rgba(127,127,127,.18)" }}>{r.ico}</div>
-                      <div className="min-w-0"><div className="truncate text-[13px] leading-[1.35]">{r.t}</div><div className="text-[11px] opacity-75">{r.s}</div></div>
+                      <div className="min-w-0"><div className="truncate text-[13px] leading-[1.35]">{r.t}</div>{/* Full strength on the selected (blue) row: white at 75% failed contrast. */}<div className={`text-[11px] ${r.sel ? "" : "opacity-75"}`}>{r.s}</div></div>
                     </div>
                   ))}
                 </div>

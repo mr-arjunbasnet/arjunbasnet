@@ -24,10 +24,10 @@ export default function CopyPasteScene({ compact = false }: { compact?: boolean 
       <div className="rounded-[12px] bg-white/60 p-3 sm:w-[190px]">
         <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">ClipStack · ⌘⇧V</p>
         <div className="cp-row mb-1 rounded-[8px] bg-primary px-2 py-1.5 text-[11px] leading-tight text-primary-fg">
-          <div className="truncate">{line}</div><div className="text-[9px] opacity-80">Text · Safari · now</div>
+          <div className="truncate">{line}</div><div className="text-[9px]">Text · Safari · now</div>
         </div>
-        <div className="mb-1 rounded-[8px] px-2 py-1.5 text-[11px] leading-tight text-muted"><div className="truncate">https://developer.apple.com/design</div><div className="text-[9px] opacity-80">Link · Safari · 2m</div></div>
-        <div className="rounded-[8px] px-2 py-1.5 text-[11px] leading-tight text-muted"><div className="truncate">Invoice-0142.pdf, Brief.docx</div><div className="text-[9px] opacity-80">Files · Finder · 3h</div></div>
+        <div className="mb-1 rounded-[8px] px-2 py-1.5 text-[11px] leading-tight text-muted"><div className="truncate">https://developer.apple.com/design</div><div className="text-[9px]">Link · Safari · 2m</div></div>
+        <div className="rounded-[8px] px-2 py-1.5 text-[11px] leading-tight text-muted"><div className="truncate">Invoice-0142.pdf, Brief.docx</div><div className="text-[9px]">Files · Finder · 3h</div></div>
       </div>
 
       {/* target */}

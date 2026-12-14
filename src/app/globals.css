@@ -49,11 +49,15 @@
   --color-primary-light: #4A3BC4;
   --color-secondary: #8B5CF6;
   --color-accent: #D946EF;
-  --color-muted: #6B6790;
+  /* Darkened from #6B6790 on 2026-12-14. On Warm White it was 5.0:1, but
+     over the backdrop blooms (lilac #DFD8FB, blue #E2E7F7) it fell to
+     3.9–4.3:1 and failed Lighthouse/axe. #5A5680: 6.0:1 on Warm White,
+     5.0:1 on the lilac bloom. Never lighten it back. */
+  --color-muted: #5A5680;
   --color-border: #E6E1F2;
   --color-surface: #F4F1FA;
   --color-surface-2: #EDE8F7;
-  --color-fg-muted: #6B6790;
+  --color-fg-muted: #5A5680;
   --color-primary-fg: #FFFFFF;
   --color-hairline: #CFC7E6;
   --color-night: #120F2E;
