@@ -147,8 +147,10 @@ export default function RootLayout({
         <GoogleAnalytics gaId={SITE.gaId} />
         {/* Microsoft Clarity (owner's request, 2026-09-18). afterInteractive so
             it never blocks first paint; the snippet is Clarity's own, with the
-            project ID read from site.ts so it is written in one place. */}
-        <Script id="ms-clarity" strategy="afterInteractive">
+            project ID read from site.ts so it is written in one place. lazyOnload since
+            2026-12-14: it loads once the page is idle, so it never competes
+            with first render (desktop PageSpeed). */}
+        <Script id="ms-clarity" strategy="lazyOnload">
           {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${SITE.clarityId}");`}
         </Script>
         <SiteChrome>

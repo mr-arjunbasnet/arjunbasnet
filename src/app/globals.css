@@ -978,3 +978,25 @@ body {
   h1, h2 { font-weight: 800; letter-spacing: -0.02em; }
   h3, h4 { font-weight: 700; }
 }
+
+/* HeroBackground (src/components/ui/HeroBackground.tsx): the turning rings
+   and pulsing dots, as CSS rather than framer-motion (2026-12-14). Durations
+   are set per element inline. */
+@keyframes hero-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes hero-pulse {
+  50% { transform: scale(var(--pulse-scale, 1.4)); }
+}
+.hero-spin {
+  animation: hero-spin linear infinite;
+}
+.hero-pulse {
+  animation: hero-pulse ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-spin,
+  .hero-pulse {
+    animation: none;
+  }
+}
