@@ -799,3 +799,49 @@ on a new source; filenames equal the slug.
   after hydration, static otherwise) and `PostSidebarCta`, one offer per
   cluster plus WhatsApp, tracked as `post_sidebar_<cluster>`. Below `lg`, the
   inline TOC stays and the sidebar is hidden.
+
+---
+
+## 25. Agent access — 2026-12-14
+
+**Owner's decision:** make the site fully usable by AI agents ("touch every
+base" on isitagentready.com), including a way for agents to book an
+appointment. Numbered 25 because §22–24 exist on an unmerged preview branch.
+
+What exists, all generated from `src/lib/agents/` and `SITE`:
+
+| Surface | Address | Kind |
+|---|---|---|
+| Content Signals + `Agentmap` | `/robots.txt` (now `src/app/robots.txt/route.ts`; `MetadataRoute.Robots` cannot emit them) | static |
+| Link headers (api-catalog, service-desc, service-doc, describedby) | `/` response headers, `next.config.ts` | static |
+| Markdown for any page | `Accept: text/markdown` → `/api/agents/md/<page>`, converts the page's own `<main>` with turndown | dynamic |
+| Search for Agents | `/.well-known/search?q=` + `agent:*` meta tags in the root layout | dynamic |
+| MCP server (stateless Streamable HTTP) | `/mcp`; card at `/.well-known/mcp/server-card.json` | dynamic |
+| A2A agent (the site assistant) | `/a2a`; card at `/.well-known/agent-card.json` | dynamic |
+| REST appointment request | `POST /agents/appointments`, described in `/openapi.json` | dynamic |
+| API catalog (RFC 9727) | `/.well-known/api-catalog` | static |
+| Agent skills | `/.well-known/agent-skills/index.json` + 2 SKILL.md | static |
+| ARD catalog | `/.well-known/ai-catalog.json` + `<link rel="ai-catalog">` | static |
+| WebMCP | `WebMcp` client component registers the 5 tools; contact form has declarative `toolname` attributes | client |
+| auth.md, Poppy | `/auth.md` (no registration needed), `/.well-known/poppy.json` (website-only) | static |
+
+**Booking is a request, not a booking.** Google Calendar appointment
+schedules have no booking API. `request_appointment` emails Arjun the
+visitor's preferred times (same lead email and autoresponder as the contact
+form, rate-limited 5 per 10 min per IP), and every surface says a time is
+confirmed by email; the instant path is `SITE.calendarUrl`.
+
+**The assistant's logic moved** from `api/assistant/route.ts` to
+`src/lib/assistant-core.ts` (unchanged) so A2A answers exactly like the chat
+bubble.
+
+**CountUp now server-renders the real figure.** It rendered "0" before, so
+every non-JS reader (GPTBot, ClaudeBot, the Markdown route) saw "0+ projects
+delivered". It counts up only when it starts off-screen.
+
+**Not done, and why:** OAuth discovery / protected-resource metadata
+(informational in the scanner; there is no OAuth server, so publishing one
+would be false). Payments (x402, MPP, UCP, ACP, AP2) need a real paid
+product and payment accounts from the owner. DNS-AID needs DNS records on
+the Cloudflare zone (owner's account).
+

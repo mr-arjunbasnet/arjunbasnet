@@ -18,15 +18,35 @@ function parseValue(raw: string): { num: number; prefix: string; suffix: string 
   };
 }
 
+/**
+ * The server HTML always carries the real figure (2026-12-14): it rendered
+ * "0" before, so every reader that does not run JavaScript — GPTBot,
+ * ClaudeBot, Markdown-for-agents — read "0+ projects delivered". The count
+ * now only plays for a figure that starts off-screen; one already on screen
+ * at load simply shows its value (no entrance motion above the fold, §24).
+ */
 export default function CountUp({ raw, className }: CountUpProps) {
   const { num, prefix, suffix } = parseValue(raw);
-  const [display, setDisplay] = useState(0);
+  const [display, setDisplay] = useState(num);
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
+  const armed = useRef(false);
   const started = useRef(false);
 
+  // On mount: arm the animation only when the figure is off-screen, so the
+  // reset to 0 is never seen.
   useEffect(() => {
-    if (!inView || started.current || num === 0) return;
+    const el = ref.current;
+    if (!el || num === 0) return;
+    const { top, bottom } = el.getBoundingClientRect();
+    if (top > window.innerHeight || bottom < 0) {
+      armed.current = true;
+      setDisplay(0);
+    }
+  }, [num]);
+
+  useEffect(() => {
+    if (!inView || !armed.current || started.current) return;
     started.current = true;
 
     const duration = 1400;
@@ -51,7 +71,7 @@ export default function CountUp({ raw, className }: CountUpProps) {
   return (
     <span ref={ref} className={className}>
       {prefix}
-      {inView ? displayStr : "0"}
+      {displayStr}
       {suffix}
     </span>
   );

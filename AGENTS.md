@@ -23,12 +23,15 @@ re-litigate.
 
 ## Invariants
 
-1. **Exactly three dynamic routes: `/api/contact`, `/api/assistant` and
-   `/api/sagarmatha/[...path]`** (the unlisted Sagarmatha College session:
-   AI or Not, quiz, results; pages are static HTML in
-   `public/ai-training/sagarmatha-college/`, noindex). All three are API
-   routes and deliberate. Check the build route table after
-   any page change. A fourth `ƒ`, or a `ƒ` on a page, means something read
+1. **Exactly four dynamic routes: `/api/contact`, `/api/assistant`,
+   `/api/sagarmatha/[...path]` and `/api/agents/[...path]`.** Sagarmatha is
+   the unlisted College session (AI or Not, quiz, results; pages are static
+   HTML in `public/ai-training/sagarmatha-college/`, noindex). Agents is the
+   AI-agent surface (PROJECT-CONTEXT §25): MCP at `/mcp`, A2A at `/a2a`,
+   `/.well-known/search`, Markdown for any page on `Accept: text/markdown`,
+   and appointment requests, all rewritten onto it in `next.config.ts`. All
+   four are API routes and deliberate. Check the build route table after
+   any page change. A fifth `ƒ`, or a `ƒ` on a page, means something read
    `searchParams`, `cookies()`, or `headers()` in a page tree. `useSearchParams` in a client
    component needs a Suspense boundary or the page drops out of prerendering.
 
@@ -67,7 +70,7 @@ re-litigate.
 ## Checks
 
 ```bash
-npm run build              # route table — /api/contact must be the only ƒ
+npm run build              # route table — exactly the four /api ƒ routes
 npx tsc --noEmit
 npx eslint src             # scope to src/; `npm run lint` also scans Downloads/
 npm run validate:content   # AEO word counts, uniqueness, slug integrity

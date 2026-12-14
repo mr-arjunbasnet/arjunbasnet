@@ -7,6 +7,12 @@ const nextConfig: NextConfig = {
 
   poweredByHeader: false,
 
+  // The agent route searches blog frontmatter at request time (fs reads), so
+  // the posts must ship with its function. Pages read them at build time only.
+  outputFileTracingIncludes: {
+    "/api/agents/*": ["./src/content/blog/posts/**/*"],
+  },
+
   images: {
     // Next 16 changed the default to [75] ONLY — without listing 90 here, a
     // quality={90} prop silently downgrades to 75.
@@ -35,6 +41,26 @@ const nextConfig: NextConfig = {
    */
   async headers() {
     return [
+      /*
+       * Agent discovery (RFC 8288 Link headers, RFC 9727 §3) on the homepage.
+       * Relative targets, so the domain stays written only in SITE.url.
+       * The paths mirror AGENT_PATHS in src/lib/agents/meta.ts.
+       */
+      {
+        source: "/",
+        headers: [
+          {
+            key: "Link",
+            value: [
+              '</.well-known/api-catalog>; rel="api-catalog"',
+              '</openapi.json>; rel="service-desc"; type="application/vnd.oai.openapi+json"',
+              '</agents.md>; rel="service-doc"; type="text/markdown"',
+              '</llms.txt>; rel="describedby"; type="text/plain"',
+            ].join(", "),
+          },
+          { key: "Vary", value: "Accept" },
+        ],
+      },
       {
         source: "/product/clipstack/appcast.json",
         headers: [
@@ -76,14 +102,32 @@ const nextConfig: NextConfig = {
   // served from public/brand/index.html at a clean address. The Sagarmatha
   // College session pages are static HTML in public/ai-training/ too.
   async rewrites() {
-    return [
-      { source: "/brand", destination: "/brand/index.html" },
-      { source: "/ai-training/sagarmatha-college", destination: "/ai-training/sagarmatha-college/index.html" },
-      {
-        source: "/ai-training/sagarmatha-college/:page(slides|handout|setup|ai-or-not|leaderboard|quiz|results|facilitator)",
-        destination: "/ai-training/sagarmatha-college/:page.html",
-      },
-    ];
+    /*
+     * Agent access (src/lib/agents/meta.ts). beforeFiles, so they win over
+     * pages and public files. Every one lands on the single dynamic
+     * /api/agents/[...path] route. The Markdown pair matches only requests
+     * that ask for text/markdown (browsers never do), on extension-less
+     * paths outside /api, /_next, /.well-known and /agents.
+     */
+    const wantsMarkdown = [{ type: "header" as const, key: "accept", value: ".*text/markdown.*" }];
+    return {
+      beforeFiles: [
+        { source: "/mcp", destination: "/api/agents/mcp" },
+        { source: "/a2a", destination: "/api/agents/a2a" },
+        { source: "/.well-known/search", destination: "/api/agents/search" },
+        { source: "/agents/:op(appointments|health)", destination: "/api/agents/:op" },
+        { source: "/", has: wantsMarkdown, destination: "/api/agents/md" },
+        { source: "/:page((?!api/|_next/|\\.well-known/|agents/)[^.]*)", has: wantsMarkdown, destination: "/api/agents/md/:page" },
+      ],
+      afterFiles: [
+        { source: "/brand", destination: "/brand/index.html" },
+        { source: "/ai-training/sagarmatha-college", destination: "/ai-training/sagarmatha-college/index.html" },
+        {
+          source: "/ai-training/sagarmatha-college/:page(slides|handout|setup|ai-or-not|leaderboard|quiz|results|facilitator)",
+          destination: "/ai-training/sagarmatha-college/:page.html",
+        },
+      ],
+    };
   },
 
   async redirects() {

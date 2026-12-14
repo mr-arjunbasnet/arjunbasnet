@@ -52,13 +52,17 @@ export default function ContactForm() {
 
     const form = e.currentTarget;
     const fd = new FormData(form);
+    // WebMCP: a browser agent filling this form can do it within the 3-second
+    // time trap, which would silently drop a real enquiry. The trap is
+    // advisory anyway (the client supplies ts), so agent submissions skip it.
+    const agentInvoked = (e.nativeEvent as SubmitEvent & { agentInvoked?: boolean }).agentInvoked === true;
     const data = Object.fromEntries(fd.entries());
 
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, ts: mountedAt.current }),
+        body: JSON.stringify(agentInvoked ? data : { ...data, ts: mountedAt.current }),
       });
 
       if (!res.ok) {
@@ -106,6 +110,9 @@ export default function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
+      // Declarative WebMCP: exposes this form to in-browser AI agents as a tool.
+      toolname="send_enquiry"
+      tooldescription="Send Arjun Basnet a project, service or AI training enquiry. He reads every message himself and replies by email, typically within 24 hours on a working day; the sender gets a confirmation email straight away."
       onFocus={() => {
         if (!startedRef.current) {
           startedRef.current = true;
@@ -130,6 +137,7 @@ export default function ContactForm() {
         <input
           id="company_website"
           name="company_website"
+          toolparamdescription="Always leave this empty."
           type="text"
           tabIndex={-1}
           autoComplete="off"
@@ -144,6 +152,7 @@ export default function ContactForm() {
           <input
             id="name"
             name="name"
+            toolparamdescription="The sender's full name."
             type="text"
             required
             maxLength={120}
@@ -159,6 +168,7 @@ export default function ContactForm() {
           <input
             id="email"
             name="email"
+            toolparamdescription="The sender's email address; the reply and confirmation go here."
             type="email"
             required
             maxLength={254}
@@ -177,6 +187,7 @@ export default function ContactForm() {
           <input
             id="company"
             name="company"
+            toolparamdescription="Optional company or organisation."
             type="text"
             maxLength={120}
             autoComplete="organization"
@@ -191,6 +202,7 @@ export default function ContactForm() {
           <input
             id="phone"
             name="phone"
+            toolparamdescription="Optional phone or WhatsApp number."
             type="tel"
             maxLength={40}
             autoComplete="tel"
@@ -207,6 +219,7 @@ export default function ContactForm() {
         <select
           id="service"
           name="service"
+          toolparamdescription="Optional service the enquiry is about (one of the listed options)."
           defaultValue={preselected}
           className={`${field} cursor-pointer appearance-none`}
         >
@@ -230,6 +243,7 @@ export default function ContactForm() {
           <select
             id="budget"
             name="budget"
+            toolparamdescription="Optional budget band (one of the listed options)."
             defaultValue=""
             className={`${field} cursor-pointer appearance-none`}
           >
@@ -248,6 +262,7 @@ export default function ContactForm() {
           <select
             id="timeline"
             name="timeline"
+            toolparamdescription="Optional timeline (one of the listed options)."
             defaultValue=""
             className={`${field} cursor-pointer appearance-none`}
           >
@@ -268,6 +283,7 @@ export default function ContactForm() {
         <textarea
           id="message"
           name="message"
+          toolparamdescription="The enquiry itself: the problem, project or training need, in the sender's words."
           required
           rows={6}
           maxLength={5000}

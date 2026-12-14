@@ -9,6 +9,8 @@ import ScrollProgress from "@/components/ui/ScrollProgress";
 import WhatsAppFab from "@/components/lead/WhatsAppFab";
 import AssistantFab from "@/components/lead/AssistantFab";
 import ClickTracker from "@/components/lead/ClickTracker";
+import WebMcp from "@/components/agents/WebMcp";
+import { SEARCH_INSTRUCTIONS, SEARCH_DOCUMENTATION, searchEndpointTemplate } from "@/lib/agents/meta";
 import JsonLd from "@/components/seo/JsonLd";
 import Script from "next/script";
 import { GoogleAnalytics } from "@next/third-parties/google";
@@ -85,6 +87,13 @@ export const metadata: Metadata = {
     title: SITE.brand,
     description: SITE.tagline,
   },
+  // Search for Agents: advertises /.well-known/search to agents reading the page.
+  other: {
+    "agent:instructions": SEARCH_INSTRUCTIONS,
+    "agent:endpoint": searchEndpointTemplate(),
+    "agent:method": "GET",
+    "agent:documentation": SEARCH_DOCUMENTATION,
+  },
   robots: {
     index: true,
     follow: true,
@@ -115,6 +124,8 @@ export default function RootLayout({
             roughly 190ms of DNS + TLS on first paint. */}
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="preconnect" href="https://www.google-analytics.com" />
+        {/* Agent discovery: the ARD capability manifest (src/lib/agents). */}
+        <link rel="ai-catalog" href="/.well-known/ai-catalog.json" />
       </head>
       <body className="relative isolate min-h-full flex flex-col overflow-x-clip bg-bg text-fg">
         <SiteChrome>
@@ -122,6 +133,7 @@ export default function RootLayout({
         </SiteChrome>
         {/* Outside SiteChrome on purpose: tracking runs on the product pages too. */}
         <ClickTracker />
+        <WebMcp />
         <JsonLd data={personSchema()} id="ld-person" />
         <JsonLd data={websiteSchema()} id="ld-website" />
         <JsonLd data={professionalServiceSchema(SERVICES)} id="ld-business" />
