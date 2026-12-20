@@ -387,12 +387,32 @@ function ItConsulting() {
   );
 }
 
+/** Online store — the awning over a shelf of products, one being picked. */
+function OnlineStore() {
+  return (
+    <Stage>
+      <rect x="32" y="40" width="96" height="58" rx="6" className="fill-bg stroke-border" strokeWidth="1.5" />
+      <path d="M28 28 h104 l6 16 h-116 Z" className="fill-primary" />
+      <path d="M22 44 a9.67 9.67 0 0 0 19.33 0 a9.67 9.67 0 0 0 19.33 0 a9.67 9.67 0 0 0 19.34 0 a9.67 9.67 0 0 0 19.33 0 a9.67 9.67 0 0 0 19.33 0 a9.67 9.67 0 0 0 19.34 0 Z" className="fill-primary/60" />
+
+      <rect x="42" y="62" width="20" height="16" rx="3" className="fill-primary/15" />
+      <rect x="70" y="62" width="20" height="16" rx="3" className="sa-glow fill-accent/40" />
+      <rect x="98" y="62" width="20" height="16" rx="3" className="fill-primary/15" />
+      <rect x="42" y="83" width="16" height="4" rx="2" className="sa-type fill-hairline/50" />
+      <rect x="70" y="83" width="16" height="4" rx="2" className="sa-type sa-d1 fill-accent/70" />
+      <rect x="98" y="83" width="16" height="4" rx="2" className="sa-type sa-d2 fill-hairline/50" />
+      <rect x="24" y="98" width="112" height="5" rx="2.5" className="fill-primary/40" />
+    </Stage>
+  );
+}
+
 const ART: Record<string, () => React.ReactElement> = {
   "seo-services": Seo,
   "answer-engine-optimization": Aeo,
   "generative-engine-optimization": Geo,
   "digital-marketing": DigitalMarketing,
   "web-development": WebDevelopment,
+  "ecommerce-development": OnlineStore,
   "mobile-app-development": MobileApp,
   "custom-software-development": CustomSoftware,
   "ai-automation": AiAutomation,

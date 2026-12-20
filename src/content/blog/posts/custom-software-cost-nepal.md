@@ -14,7 +14,7 @@ keywords:
 keyTakeaways:
   - "Integrations, not screens, are the largest single cost driver in custom software: every external system a build must talk to adds roughly the effort of one more module."
   - "A system that must work offline in the field costs materially more than one used only on office wifi, because sync and conflict handling is a second product. Decide this before asking for quotes."
-  - "Custom software from Arjun Basnet starts at NPR 49,999 (USD 499). Almost all of the variation above that floor is explained by five drivers: integrations, user roles, data migration, offline use, and who maintains it."
+  - "Custom software from Arjun Basnet starts at NPR 100,000 (USD 700). Almost all of the variation above that floor is explained by five drivers: integrations, user roles, data migration, offline use, and who maintains it."
   - "A quote that is a fifth of the others is usually not a bargain. It has priced a different, smaller system, and the difference arrives later as change requests."
 serviceSlugs: ["custom-software-development", "it-consulting"]
 heroImage:
@@ -45,7 +45,7 @@ This post is the answer I give in person. It covers what actually moves the pric
 
 ## The one number I will commit to
 
-Custom software from me starts at **NPR 49,999**, or USD 499 for clients outside Nepal. That is a floor, not a typical price. It buys a small, well-defined tool: a single-purpose internal system with one or two user types, no integrations, and no data to migrate.
+Custom software from me starts at **NPR 100,000**, or USD 700 for clients outside Nepal. That is a floor, not a typical price. It buys a small, well-defined tool: a single-purpose internal system with one or two user types, no integrations, and no data to migrate.
 
 Everything above the floor is explained by the five drivers below. I do not publish per-project price bands, because a band without the drivers behind it is a number that will be wrong for you, and wrong numbers are how projects start badly. If you want to know [when custom software is worth it at all](/blog/build-vs-buy-custom-software), read that first; the answer is sometimes "it is not".
 

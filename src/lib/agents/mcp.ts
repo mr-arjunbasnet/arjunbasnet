@@ -1,5 +1,5 @@
-import { SITE, absoluteUrl, startingFromLabel } from "@/content/site";
-import { SERVICES, getService } from "@/content/services/index";
+import { SITE, absoluteUrl } from "@/content/site";
+import { SERVICES, getService, serviceStartingFrom } from "@/content/services/index";
 import { AI_TRAINER_META, AI_TRAINER_PRIMARY_ANSWER, AI_TRAINER_ROUTE } from "@/content/ai-trainer/index";
 import { buildLlmsTxt, buildLlmsFullTxt } from "@/lib/llms";
 import { AGENT_API_VERSION, AGENT_DESCRIPTION, CORS_HEADERS } from "./meta";
@@ -32,7 +32,7 @@ const text = (t: string, structured?: unknown, isError = false) => ({
 
 function serviceList() {
   return [
-    ...SERVICES.map((s) => ({ slug: s.slug, name: s.name, summary: s.tagline, startingFrom: startingFromLabel(), url: absoluteUrl(`/services/${s.slug}`) })),
+    ...SERVICES.map((s) => ({ slug: s.slug, name: s.name, summary: s.tagline, startingFrom: serviceStartingFrom(s), url: absoluteUrl(`/services/${s.slug}`) })),
     { slug: TRAINING_SLUG, name: "AI Training", summary: AI_TRAINER_META.description, startingFrom: "Quoted per session", url: absoluteUrl(AI_TRAINER_ROUTE) },
   ];
 }
@@ -46,7 +46,7 @@ function serviceMarkdown(slug: string): string | null {
   return [
     `# ${s.name}`,
     "",
-    `${s.tagline} ${startingFromLabel()}.`,
+    `${s.tagline} ${serviceStartingFrom(s)}.`,
     `Page: ${absoluteUrl(`/services/${s.slug}`)}`,
     "",
     `## ${s.primaryAnswer.question}`,

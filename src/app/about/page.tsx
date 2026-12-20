@@ -12,12 +12,11 @@ import JsonLd from "@/components/seo/JsonLd";
 export const metadata: Metadata = buildMetadata({
   title: "About — Project Manager & AI Engineer in Kathmandu",
   description:
-    "Background of Arjun Basnet — three years at Makura Creations delivering 100+ products, B.Sc. CSIT from Tribhuvan University, peer-reviewed computer vision publication, two-time ICC Digital Fan Engagement Award winner. Education and work timeline from 2003 to present.",
+    "Background of Arjun Basnet — digital and AI consultant in Kathmandu, 100+ projects led, B.Sc. CSIT from Tribhuvan University, peer-reviewed computer vision publication, two-time ICC Digital Fan Engagement Award winner. Education and work timeline from 2003 to present.",
   keywords: [
     "Arjun Basnet about",
     "Project Manager biography Nepal",
     "AI Engineer Kathmandu",
-    "Makura Creations Project Manager",
     "Tribhuvan University CSIT",
     "Madan Bhandari Memorial College",
     "Toastmasters Lalitpur",

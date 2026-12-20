@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowRight, Award, Clock, Layers, MapPin } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
-import { SERVICES } from "@/content/services/index";
+import { SERVICES, SERVICE_COUNT, serviceStartingFrom } from "@/content/services/index";
 import {
   breadcrumbSchema,
   collectionPageSchema,
@@ -15,14 +15,13 @@ import Eyebrow from "@/components/ui/Eyebrow";
 import Card from "@/components/ui/Card";
 import Button from "@/components/ui/Button";
 import CTA from "@/components/ui/CTA";
-import { startingFromLabel } from "@/content/site";
 import ServiceArt from "@/components/ui/ServiceArt";
 import ServicesHeroArt from "@/components/ui/ServicesHeroArt";
 import AnimateIn from "@/components/ui/AnimateIn";
 
 const title = "Digital Services in Nepal — SEO, AI Automation, Development";
 const description =
-  "Digital marketing, SEO, AEO, GEO, web and mobile development, AI automation, custom software, and IT consulting for businesses in Nepal and beyond.";
+  "Digital marketing, SEO, AEO, GEO, websites, online stores, mobile apps, AI automation, custom software, and IT consulting for businesses in Nepal and beyond.";
 
 export const metadata: Metadata = buildMetadata({
   title,
@@ -98,7 +97,7 @@ export default function ServicesPage() {
                 Digital solutions that drive growth
               </Eyebrow>
               <Heading level={1} className="mb-6">
-                Nine ways I help businesses{" "}
+                {SERVICE_COUNT[0].toUpperCase() + SERVICE_COUNT.slice(1)} ways I help businesses{" "}
                 <span className="text-primary">solve digital problems.</span>
               </Heading>
               <p className="max-w-xl text-lg leading-relaxed text-muted">
@@ -160,8 +159,8 @@ export default function ServicesPage() {
             <span className="text-primary">growth</span>
           </Heading>
           <p className="leading-relaxed text-muted">
-            {startingFromLabel()}. Every engagement is scoped and quoted
-            individually — this is where pricing begins, not a package.
+            Each card shows where pricing begins. Every engagement is scoped and
+            quoted individually, so it is a starting point, not a package.
           </p>
         </div>
 
@@ -183,6 +182,9 @@ export default function ServicesPage() {
                   </h3>
                   <p className="mb-5 flex-1 text-sm leading-relaxed text-muted">
                     {service.tagline}
+                  </p>
+                  <p className="mb-3 text-sm font-medium text-fg">
+                    {serviceStartingFrom(service)}
                   </p>
                   <span className="inline-flex items-center gap-1.5 text-sm font-medium text-primary">
                     Learn more

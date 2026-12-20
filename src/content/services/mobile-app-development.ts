@@ -1,10 +1,12 @@
 import type { Service } from "../types.ts";
+import { SERVICE_PRICES, priceLabel } from "../site.ts";
 
 export const mobileAppDevelopment: Service = {
   slug: "mobile-app-development",
   name: "Mobile App Development",
   group: "build",
-  order: 7,
+  order: 8,
+  startingPrice: SERVICE_PRICES.mobileApp,
   featured: false,
   icon: "Smartphone",
   serviceType: "Mobile Application Development",
@@ -36,9 +38,9 @@ export const mobileAppDevelopment: Service = {
   answers: [
     {
       id: "mobile-app-cost-nepal",
-      question: "What determines the cost of a mobile app?",
+      question: "How much does it cost to build a mobile app in Nepal?",
       answer:
-        "Mobile app cost is driven by feature depth rather than by screen count. Payment processing, real-time features, and offline synchronisation each add substantial build and testing effort on their own. Cross-platform development with React Native or Flutter costs materially less than building the same app natively twice, and for most business applications the performance difference is not something users notice. Three costs get forgotten at proposal stage and are worth naming explicitly. Both Apple and Google charge developer account fees, annually and one-off respectively. Backend hosting continues every month for the app's entire life. Maintenance is the largest of the 3: Android and iOS each force compatibility updates roughly once a year, and an unmaintained app eventually stops working on new devices or gets delisted. A proposal that stops at launch is hiding that cost rather than removing it, so I scope and quote across the whole life.",
+        `A mobile app from me starts from ${priceLabel(SERVICE_PRICES.mobileApp)}, and feature depth moves the price more than screen count. Payment processing, real-time features, and offline synchronisation each add substantial build and testing effort on their own. Cross-platform development with React Native or Flutter costs materially less than building the same app natively twice, and for most business applications the performance difference is not something users notice. Three costs get forgotten at proposal stage and are worth naming explicitly. Both Apple and Google charge developer account fees, annually and one-off respectively. Backend hosting continues every month for the app's entire life. Maintenance is the largest of the 3: Android and iOS each force compatibility updates roughly once a year, and an unmaintained app eventually stops working on new devices or gets delisted. A proposal that stops at launch is hiding that cost.`,
       primaryRoute: "/services/mobile-app-development",
     },
     {
@@ -141,5 +143,5 @@ export const mobileAppDevelopment: Service = {
   ],
   relatedServices: ["web-development", "custom-software-development", "ai-automation"],
   publishedAt: "2026-07-25",
-  updatedAt: "2026-07-25",
+  updatedAt: "2026-12-20",
 };

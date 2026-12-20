@@ -95,21 +95,36 @@ export const SITE = {
   languages: ["English", "Nepali"],
 } as const;
 
+export interface Price {
+  npr: number;
+  usd: number;
+}
+
 /**
- * The entry-point price, shown as a "starting from" anchor across every
- * service rather than a per-service range.
+ * The default starting price: every service without an entry in SERVICE_PRICES.
  *
- * One floor, one place to change it. NPR is the local anchor and USD the
- * international one — they are deliberately separate figures, not conversions
- * of each other, reflecting different markets.
- *
- * Every engagement is still scoped and quoted individually; this sets the
- * expectation of where pricing begins so enquiries arrive pre-qualified.
+ * Every engagement is still scoped and quoted individually; a starting price
+ * sets the expectation of where pricing begins so enquiries arrive
+ * pre-qualified.
  */
-export const STARTING_PRICE = {
-  npr: 49999,
-  usd: 499,
-} as const;
+export const STARTING_PRICE: Price = { npr: 49999, usd: 499 };
+
+/**
+ * Starting prices for build work, set by the owner on 2026-12-20. They replace
+ * the single global floor for these lines only.
+ *
+ * USD is the rupee figure at about NPR 148 to the dollar (2026-12-20), rounded
+ * up to a clean number. Prices appear nowhere else as literals except
+ * blog/posts/custom-software-cost-nepal.md, which is markdown.
+ */
+export const SERVICE_PRICES = {
+  website: { npr: 100000, usd: 700 },
+  onlineStore: { npr: 150000, usd: 1050 },
+  mobileApp: { npr: 200000, usd: 1400 },
+  customSoftware: { npr: 100000, usd: 700 },
+  /** An add-on to a site or app, not a service line of its own. */
+  paymentIntegration: { npr: 25000, usd: 175 },
+} as const satisfies Record<string, Price>;
 
 /** "NPR 49,999" */
 export const formatNpr = (n: number = STARTING_PRICE.npr) =>
@@ -119,9 +134,17 @@ export const formatNpr = (n: number = STARTING_PRICE.npr) =>
 export const formatUsd = (n: number = STARTING_PRICE.usd) =>
   `USD ${n.toLocaleString("en-US")}`;
 
+/** "NPR 49,999 / USD 499" */
+export const priceLabel = (p: Price = STARTING_PRICE) =>
+  `${formatNpr(p.npr)} / ${formatUsd(p.usd)}`;
+
 /** "Starting from NPR 49,999 / USD 499" */
-export const startingFromLabel = () =>
-  `Starting from ${formatNpr()} / ${formatUsd()}`;
+export const startingFromLabel = (p: Price = STARTING_PRICE) =>
+  `Starting from ${priceLabel(p)}`;
+
+/** One sentence for places that answer "what do you charge?" across services. */
+export const pricingSummary = () =>
+  `Websites and custom software start from ${priceLabel(SERVICE_PRICES.website)}, online stores from ${priceLabel(SERVICE_PRICES.onlineStore)}, mobile apps from ${priceLabel(SERVICE_PRICES.mobileApp)}, payment gateway integration from ${priceLabel(SERVICE_PRICES.paymentIntegration)}, and other services from ${priceLabel()}`;
 
 /** Stable JSON-LD node ids. Declare each entity once, reference it everywhere else. */
 export const SCHEMA_ID = {

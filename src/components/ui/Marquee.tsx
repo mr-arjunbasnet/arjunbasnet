@@ -15,7 +15,6 @@ const items = [
   "Cricket Nepal",
   "Adaptive Learning",
   "100+ Projects",
-  "Makura Creations",
   "Kathmandu",
 ];
 

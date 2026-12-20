@@ -1,10 +1,12 @@
 import type { Service, ServiceGroup } from "../types.ts";
+import { STARTING_PRICE, startingFromLabel, type Price } from "../site.ts";
 import { aiAutomation } from "./ai-automation.ts";
 import { seoServices } from "./seo-services.ts";
 import { answerEngineOptimization } from "./answer-engine-optimization.ts";
 import { generativeEngineOptimization } from "./generative-engine-optimization.ts";
 import { digitalMarketing } from "./digital-marketing.ts";
 import { webDevelopment } from "./web-development.ts";
+import { ecommerceDevelopment } from "./ecommerce-development.ts";
 import { mobileAppDevelopment } from "./mobile-app-development.ts";
 import { customSoftwareDevelopment } from "./custom-software-development.ts";
 import { itConsulting } from "./it-consulting.ts";
@@ -21,10 +23,21 @@ export const SERVICES: Service[] = [
   generativeEngineOptimization,
   digitalMarketing,
   webDevelopment,
+  ecommerceDevelopment,
   mobileAppDevelopment,
   customSoftwareDevelopment,
   itConsulting,
 ].sort((a, b) => a.order - b.order);
+
+/** "ten" — so no page hardcodes how many services there are. */
+export const SERVICE_COUNT =
+  ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][SERVICES.length] ??
+  String(SERVICES.length);
+
+export const servicePrice = (s: Service): Price => s.startingPrice ?? STARTING_PRICE;
+
+/** "Starting from NPR 100,000 / USD 700" for one service. */
+export const serviceStartingFrom = (s: Service) => startingFromLabel(servicePrice(s));
 
 export const SERVICE_SLUGS = SERVICES.map((s) => s.slug);
 

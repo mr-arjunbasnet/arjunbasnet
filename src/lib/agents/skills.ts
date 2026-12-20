@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
-import { SITE, absoluteUrl, startingFromLabel } from "@/content/site";
+import { SERVICE_COUNT } from "@/content/services/index";
+import { SITE, absoluteUrl, pricingSummary } from "@/content/site";
 import { abs } from "./meta";
 
 /*
@@ -34,7 +35,7 @@ The user receives a confirmation email immediately; ${SITE.name} replies to conf
 
 - WhatsApp: https://wa.me/${SITE.whatsapp}
 - Email: ${SITE.email}
-- Pricing: ${startingFromLabel()}; the first conversation is free.
+- Pricing: ${pricingSummary()}; the first conversation is free.
 `,
   },
   {
@@ -42,7 +43,7 @@ The user receives a confirmation email immediately; ${SITE.name} replies to conf
     description: `Find the right ${SITE.name} service or article for a user's question: search, service details and Markdown pages.`,
     body: `# Find the right service on ${SITE.url.replace(/^https?:\/\//, "")}
 
-${SITE.name} offers nine service lines (SEO, answer engine optimization, generative engine optimization, digital marketing, web development, mobile apps, custom software, AI automation, IT consulting) plus AI training in Nepal.
+${SITE.name} offers ${SERVICE_COUNT} service lines (SEO, answer engine optimization, generative engine optimization, digital marketing, web development, online stores, mobile apps, custom software, AI automation, IT consulting) plus AI training in Nepal.
 
 1. Search: \`GET ${abs("search")}?q={query}\` returns the most relevant pages as Markdown.
 2. Read any page as Markdown: request it with the header \`Accept: text/markdown\`.

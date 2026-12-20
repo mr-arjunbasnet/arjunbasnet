@@ -1,11 +1,13 @@
 import type { Service } from "../types.ts";
+import { SERVICE_PRICES, priceLabel } from "../site.ts";
 
 export const customSoftwareDevelopment: Service = {
   slug: "custom-software-development",
   name: "Custom Software Development",
   navLabel: "Custom Software",
   group: "build",
-  order: 8,
+  order: 9,
+  startingPrice: SERVICE_PRICES.customSoftware,
   featured: true,
   icon: "Code2",
   serviceType: "Custom Software Development",
@@ -37,16 +39,16 @@ export const customSoftwareDevelopment: Service = {
   answers: [
     {
       id: "custom-software-cost-nepal",
-      question: "What determines the cost of custom software?",
+      question: "How much does custom software cost in Nepal?",
       answer:
-        "The single largest cost driver in custom software is not feature count but how many distinct user roles the system must serve. Each role multiplies the interface, the permission model, and the testing surface, so a platform serving students, teachers, and administrators costs far more than one serving a single team even where the feature lists look similar. Integration with existing systems is the second driver, and it depends entirely on whether those systems expose an API. Ongoing cost is the item most often missing from a proposal: hosting, monitoring, and maintenance typically run 15 to 20 percent of the build cost annually, and software that is never maintained becomes unusable within a few years as dependencies and browsers move on. I scope a first phase delivering one working slice, so the approach can be judged on evidence before the full budget is committed.",
+        `Custom software from me starts from ${priceLabel(SERVICE_PRICES.customSoftware)}. The single largest cost driver is not feature count but how many distinct user roles the system must serve. Each role multiplies the interface, the permission model, and the testing surface, so a platform serving students, teachers, and administrators costs far more than one serving a single team even where the feature lists look similar. Integration with existing systems is the second driver, and it depends entirely on whether those systems expose an API. Ongoing cost is the item most often missing from a proposal: hosting, monitoring, and maintenance typically run 15 to 20 percent of the build cost annually, and software that is never maintained becomes unusable within a few years as dependencies and browsers move on. I scope a first phase delivering one working slice, so the approach can be judged on evidence before the full budget is committed.`,
       primaryRoute: "/services/custom-software-development",
     },
     {
       id: "software-project-failure",
       question: "Why do custom software projects fail?",
       answer:
-        "Custom software projects fail for reasons that are almost never technical. The most common is building against what managers describe rather than what staff actually do, so the finished system encodes a process nobody follows and gets quietly abandoned. The second is scope agreed once at the start and never revisited, so a system designed for 2024 requirements ships in 2026 into a business that changed. The third is treating launch as the finish line, with no budget left for the fixes that only surface under real use. Across roughly 100 projects delivered at Makura Creations, maintaining a 92 percent on-time delivery rate came down to three habits: watching the current process before designing anything, shipping a usable slice within 6 to 8 weeks rather than months, and reserving budget specifically for the corrections that only real usage reveals.",
+        "Custom software projects fail for reasons that are almost never technical. The most common is building against what managers describe rather than what staff actually do, so the finished system encodes a process nobody follows and gets quietly abandoned. The second is scope agreed once at the start and never revisited, so a system designed for 2024 requirements ships in 2026 into a business that changed. The third is treating launch as the finish line, with no budget left for the fixes that only surface under real use. Across the 100 or so projects I have led, maintaining a 92 percent on-time delivery rate came down to three habits: watching the current process before designing anything, shipping a usable slice within 6 to 8 weeks rather than months, and reserving budget specifically for the corrections that only real usage reveals.",
       primaryRoute: "/services/custom-software-development",
     },
   ],
@@ -158,5 +160,5 @@ export const customSoftwareDevelopment: Service = {
   ],
   relatedServices: ["web-development", "ai-automation", "it-consulting"],
   publishedAt: "2026-07-25",
-  updatedAt: "2026-07-25",
+  updatedAt: "2026-12-20",
 };

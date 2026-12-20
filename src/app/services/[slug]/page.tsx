@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
-import { SERVICES, getService } from "@/content/services/index";
+import { SERVICES, SERVICE_COUNT, getService, servicePrice } from "@/content/services/index";
 import { getPostsForService } from "@/content/blog/index";
 import PostCard from "@/components/blog/PostCard";
 import { formatNpr, formatUsd } from "@/content/site";
@@ -120,10 +120,10 @@ export default async function ServicePage({
             <p className="text-sm text-muted">
               Starting from{" "}
               <span className="font-medium text-fg">
-                {formatNpr()}
+                {formatNpr(servicePrice(service).npr)}
               </span>{" "}
               <span className="text-muted">/</span>{" "}
-              <span className="font-medium text-fg">{formatUsd()}</span>
+              <span className="font-medium text-fg">{formatUsd(servicePrice(service).usd)}</span>
             </p>
           </div>
         </Container>
@@ -283,7 +283,7 @@ export default async function ServicePage({
           </div>
           <p className="mt-8 text-sm text-muted">
             <Link href="/services" className="text-primary hover:underline">
-              See all nine services
+              See all {SERVICE_COUNT} services
             </Link>
           </p>
         </Section>

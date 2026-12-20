@@ -10,7 +10,7 @@ export const FAQS: Faq[] = [
     id: "faq-who-is-arjun",
     question: "Who is Arjun Basnet?",
     answer:
-      "Arjun Basnet is a digital and AI consultant based in Kathmandu, Nepal. He has delivered over 100 projects across EdTech, digital transformation, AI automation, and enterprise software at Makura Creations, and holds a B.Sc. CSIT from Tribhuvan University plus a peer-reviewed publication in computer vision.",
+      "Arjun Basnet is a digital and AI consultant based in Kathmandu, Nepal. He has delivered over 100 projects across EdTech, digital transformation, AI automation, and enterprise software, and holds a B.Sc. CSIT from Tribhuvan University plus a peer-reviewed publication in computer vision.",
   },
   {
     id: "faq-engagement-model",

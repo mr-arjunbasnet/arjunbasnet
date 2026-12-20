@@ -25,7 +25,7 @@ export const aiAutomation: Service = {
     id: "what-is-ai-automation",
     question: "What is AI automation and what does it actually replace?",
     answer:
-      "AI automation replaces repetitive manual work — quoting, reporting, data entry, document processing — with workflows that run without a person driving them. For businesses in Nepal, the practical entry point is usually a process that eats a full working day every week. I build these with n8n for orchestration and Claude for the language-heavy steps, connected to the tools a team already uses: Google Workspace, spreadsheets, CRMs, and email. Across seven workflows delivered for clients at Makura Creations, the typical result was a ten-hour weekly cycle compressed to roughly two hours, with the remaining time spent reviewing output rather than producing it. Automation is worth doing when a task is high-frequency, rule-heavy, and low-judgement. It is worth avoiding when the process changes every month, or when the source data is unreliable, because automating a broken process only produces bad output faster.",
+      "AI automation replaces repetitive manual work — quoting, reporting, data entry, document processing — with workflows that run without a person driving them. For businesses in Nepal, the practical entry point is usually a process that eats a full working day every week. I build these with n8n for orchestration and Claude for the language-heavy steps, connected to the tools a team already uses: Google Workspace, spreadsheets, CRMs, and email. Across the seven workflows I have built so far, the typical result was a ten-hour weekly cycle compressed to roughly two hours, with the remaining time spent reviewing output rather than producing it. Automation is worth doing when a task is high-frequency, rule-heavy, and low-judgement. It is worth avoiding when the process changes every month, or when the source data is unreliable, because automating a broken process only produces bad output faster.",
     primaryRoute: "/services/ai-automation",
     supporting: [
       "Best candidates: quotation generation, SEO auditing, invoice and receipt processing, report assembly, lead routing, content repurposing.",
@@ -171,5 +171,5 @@ export const aiAutomation: Service = {
   ],
   relatedServices: ["custom-software-development", "it-consulting", "seo-services"],
   publishedAt: "2026-07-25",
-  updatedAt: "2026-07-25",
+  updatedAt: "2026-12-20",
 };

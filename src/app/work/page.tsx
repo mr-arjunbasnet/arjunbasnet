@@ -23,7 +23,6 @@ export const metadata: Metadata = buildMetadata({
     "business process automation portfolio",
     "USEF Nepal website",
     "UWS Nepal project",
-    "Makura Creations projects",
     "ICC Digital Fan Engagement Award winner",
   ],
   path: "/work",
@@ -229,7 +228,6 @@ const clientList = [
   "K-12 Schools (Nepal)",
   "PSC Preparation Institutes",
   "TSC Preparation Institutes",
-  "Makura Creations",
   "International Clients (US, AU, JP, UK)",
 ];
 
@@ -277,7 +275,7 @@ export default function Work() {
           {[
             { value: "100+", label: "Total Projects" },
             { value: "92%", label: "On-Time Delivery" },
-            { value: "3+", label: "Years at Makura" },
+            { value: "3+", label: "Years Leading Delivery" },
             { value: "4", label: "Continents of Clients" },
           ].map((s, i) => (
             <AnimateIn key={s.label} delay={i * 0.08}>

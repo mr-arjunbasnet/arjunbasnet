@@ -8,6 +8,7 @@ import {
   Smartphone,
   Code2,
   Compass,
+  ShoppingBag,
   type LucideIcon,
 } from "lucide-react";
 
@@ -16,7 +17,7 @@ import {
  *
  * A dynamic import would pull the entire icon set into the bundle and would
  * fail silently at runtime on a typo. This way an unknown name is a visible
- * fallback and the bundle only carries the nine icons actually used.
+ * fallback and the bundle only carries the icons actually used.
  */
 const ICONS: Record<string, LucideIcon> = {
   Zap,
@@ -28,6 +29,7 @@ const ICONS: Record<string, LucideIcon> = {
   Smartphone,
   Code2,
   Compass,
+  ShoppingBag,
 };
 
 export default function ServiceIcon({

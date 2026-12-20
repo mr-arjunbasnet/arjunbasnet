@@ -11,7 +11,7 @@ import CurrentYear from "./CurrentYear";
 /*
  * Footer. Five columns on desktop, stacked on mobile: the stacked logo with
  * the slogan and a one-line bio (guidelines §03 — stacked lockup where the
- * space allows it); Services (all nine); Company; Products; Contact with the
+ * space allows it); Services (all of them); Company; Products; Contact with the
  * three live channels. A legal bar closes it with the brand-assets link.
  */
 const company = NAV_LINKS.filter((l) => !["/services", "/products", "/product/clipstack"].includes(l.href));

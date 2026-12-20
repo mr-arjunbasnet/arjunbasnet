@@ -1,5 +1,6 @@
-import { SITE, absoluteUrl, startingFromLabel } from "@/content/site";
-import { SERVICES } from "@/content/services/index";
+import { SITE, absoluteUrl, pricingSummary } from "@/content/site";
+import { SERVICES, serviceStartingFrom } from "@/content/services/index";
+import { RULES_META, RULES_ROUTE, RULE_GROUPS } from "@/content/ecommerce-rules/index";
 import { PRODUCTS } from "@/content/products/index";
 import { FAQS } from "@/content/faq/index";
 import { getAllPostMeta } from "@/content/blog/index";
@@ -16,12 +17,13 @@ type Doc = { title: string; path: string; kind: string; summary: string; text: s
 
 const PAGES: Doc[] = [
   { title: "Home", path: "/", kind: "Page", summary: SITE.description, text: SITE.tagline },
-  { title: "Services", path: "/services", kind: "Page", summary: "All nine service lines: SEO, AEO, GEO, digital marketing, web and mobile development, custom software, AI automation and IT consulting.", text: startingFromLabel() },
+  { title: "Services", path: "/services", kind: "Page", summary: "Every service line: SEO, AEO, GEO, digital marketing, websites, online stores, mobile apps, custom software, AI automation and IT consulting.", text: pricingSummary() },
   { title: "Work — case studies", path: "/work", kind: "Page", summary: "Case studies including Cricket Nepal, nationwide LMS platforms, and AI automation workflows.", text: "portfolio projects results clients" },
   { title: "About Arjun Basnet", path: "/about", kind: "Page", summary: "Background, timeline, awards and credentials.", text: `${SITE.awards.join(" ")} Makura Creations B.Sc. CSIT Tribhuvan University` },
   { title: "Research", path: "/research", kind: "Page", summary: "Peer-reviewed publication in computer vision.", text: "research paper publication computer vision" },
   { title: "Contact and booking", path: "/contact", kind: "Page", summary: `Enquiries, WhatsApp ${SITE.phone}, email ${SITE.email}, or book a call on the calendar.`, text: "contact book appointment call meeting consultation enquiry quote price" },
   { title: "Blog", path: "/blog", kind: "Page", summary: "Writing on SEO, AI automation, AI training and digital problem solving.", text: "articles posts guides" },
+  { title: RULES_META.title, path: RULES_ROUTE, kind: "Page", summary: RULES_META.description, text: RULE_GROUPS.flatMap((g) => g.items.map((i) => `${i.label}. ${i.detail}`)).join(" ") },
   { title: "Products", path: "/products", kind: "Page", summary: "Free, single-purpose software built by Arjun Basnet.", text: "apps tools software free" },
 ];
 
@@ -30,7 +32,7 @@ function buildIndex(): Doc[] {
     title: s.name,
     path: `/services/${s.slug}`,
     kind: "Service",
-    summary: `${s.tagline} ${startingFromLabel()}.`,
+    summary: `${s.tagline} ${serviceStartingFrom(s)}.`,
     text: [s.metaDescription, s.heading, s.primaryAnswer.answer, ...s.answers.map((a) => `${a.question} ${a.answer}`), ...s.faqs.map((f) => `${f.question} ${f.answer}`), ...s.keywords, ...s.deliverables].join(" "),
   }));
   const training: Doc = {

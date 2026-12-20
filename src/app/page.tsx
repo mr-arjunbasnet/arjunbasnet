@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight, MapPin, Award, Check } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 import { SITE } from "@/content/site";
-import { SERVICES, SERVICE_GROUPS, getServicesByGroup } from "@/content/services/index";
+import { SERVICES, SERVICE_GROUPS, getServicesByGroup, SERVICE_COUNT } from "@/content/services/index";
 import { STATS, FEATURED_WORK } from "@/content/proof";
 import { breadcrumbSchema, itemListSchema, webPageSchema } from "@/lib/schema";
 import JsonLd from "@/components/seo/JsonLd";
@@ -155,7 +155,7 @@ export default function Home() {
         <AnimateIn>
           <Eyebrow className="mb-4">Services</Eyebrow>
           <Heading level={2} size="lg" className="mb-4 max-w-2xl">
-            Nine services, one question first:
+            {SERVICE_COUNT[0].toUpperCase() + SERVICE_COUNT.slice(1)} services, one question first:
             <br />
             what is actually broken?
           </Heading>
@@ -243,7 +243,7 @@ export default function Home() {
               href="/services"
               className="inline-flex items-center gap-1.5 font-medium text-primary hover:underline"
             >
-              Compare all nine services
+              Compare all {SERVICE_COUNT} services
               <ArrowRight size={15} aria-hidden />
             </Link>
           </p>

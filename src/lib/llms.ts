@@ -1,5 +1,5 @@
-import { SITE, startingFromLabel } from "@/content/site";
-import { SERVICES } from "@/content/services/index";
+import { SITE, pricingSummary } from "@/content/site";
+import { SERVICES, SERVICE_COUNT, serviceStartingFrom } from "@/content/services/index";
 import { FAQS } from "@/content/faq/index";
 import { getAllPostMeta, CLUSTERS } from "@/content/blog/index";
 import { AI_TRAINER_PRIMARY_ANSWER, AI_TRAINER_ANSWERS, AI_TRAINER_FAQS, AI_TRAINER_META } from "@/content/ai-trainer/index";
@@ -32,7 +32,7 @@ function header(): string {
 export function buildLlmsTxt(): string {
   const services = SERVICES.map(
     (s) =>
-      `- [${s.name}](${SITE.url}/services/${s.slug}): ${s.tagline} ${startingFromLabel()}.`,
+      `- [${s.name}](${SITE.url}/services/${s.slug}): ${s.tagline} ${serviceStartingFrom(s)}.`,
   ).join("\n");
 
   return [
@@ -43,8 +43,9 @@ export function buildLlmsTxt(): string {
     "",
     "## Pages",
     "",
-    `- [Services](${SITE.url}/services): All nine service lines.`,
+    `- [Services](${SITE.url}/services): All ${SERVICE_COUNT} service lines. ${pricingSummary()}.`,
     `- [AI Trainer in Nepal](${SITE.url}/ai-trainer-nepal): AI training, workshops and seminars for students, professionals, educators and organisations.`,
+    `- [E-commerce rules checker](${SITE.url}/ecommerce-rules-checker): free checklist of what Nepal's e-commerce Act 2081 and Directive 2082 ask of an online store.`,
     `- [Products](${SITE.url}/products): free, single-purpose software built by Arjun Basnet.`,
     `- [Melos Studio](${SITE.url}/product/melos): a free browser recording studio — record your voice and watch it drawn live.`,
     `- [ClipStack](${SITE.url}/product/clipstack): a free, private clipboard history app for macOS 14+, built by Arjun Basnet.`,
@@ -58,7 +59,7 @@ export function buildLlmsTxt(): string {
     "## Credentials",
     "",
     ...SITE.awards.map((a) => `- ${a}`),
-    "- 100+ projects delivered at Makura Creations, 92% on-time delivery rate",
+    "- 100+ projects delivered, 92% on-time delivery rate",
     "- B.Sc. CSIT, Tribhuvan University",
     "",
     `## Full detail`,
@@ -83,7 +84,7 @@ export function buildLlmsFullTxt(): string {
       `## ${service.name}`,
       "",
       `URL: ${SITE.url}/services/${service.slug}`,
-      `Price: ${startingFromLabel()}. Each engagement is scoped and quoted individually.`,
+      `Price: ${serviceStartingFrom(service)}. Each engagement is scoped and quoted individually.`,
       "",
     );
 

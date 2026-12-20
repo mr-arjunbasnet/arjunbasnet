@@ -115,7 +115,7 @@ export function agentCard() {
     defaultInputModes: ["text/plain"],
     defaultOutputModes: ["text/plain", "text/markdown"],
     skills: [
-      { id: "services", name: "Services and pricing", description: "Which of the nine service lines fits a problem, what each includes, and where pricing starts.", tags: ["seo", "ai automation", "web development", "consulting", "nepal"], examples: ["Can you help a Kathmandu hotel rank on Google?", "What does AI automation cost?"] },
+      { id: "services", name: "Services and pricing", description: "Which of the service lines fits a problem, what each includes, and where pricing starts.", tags: ["seo", "ai automation", "web development", "consulting", "nepal"], examples: ["Can you help a Kathmandu hotel rank on Google?", "What does AI automation cost?"] },
       { id: "ai-training", name: "AI training", description: "AI training, workshops and seminars in Nepal for students, teams, teachers and institutions.", tags: ["ai training", "workshop", "nepal"], examples: ["Do you run AI workshops for schools?"] },
       { id: "booking", name: "Booking", description: "How to book a consultation: calendar link, WhatsApp, email, working hours.", tags: ["booking", "appointment", "contact"], examples: ["How do I book a call with Arjun?"] },
     ],

@@ -1,6 +1,6 @@
 import nodemailer from "nodemailer";
 import { after } from "next/server";
-import { SITE, absoluteUrl, startingFromLabel } from "@/content/site";
+import { SITE, absoluteUrl, pricingSummary } from "@/content/site";
 import { SERVICES, SERVICE_SLUGS, getService } from "@/content/services/index";
 import { AI_TRAINER_ROUTE } from "@/content/ai-trainer/index";
 import { sanitiseField, sanitiseBody, isValidEmail, stripCrlf } from "@/lib/escape";
@@ -31,7 +31,7 @@ export function bookingOptions() {
     whatsapp: `https://wa.me/${SITE.whatsapp}`,
     email: SITE.email,
     phone: SITE.phone,
-    pricing: `${startingFromLabel()}. The first conversation is free and every quote follows it.`,
+    pricing: `${pricingSummary()}. The first conversation is free and every quote follows it.`,
     services: [
       ...SERVICES.map((s) => ({ slug: s.slug, name: s.name, url: absoluteUrl(`/services/${s.slug}`) })),
       { slug: TRAINING_SLUG, name: "AI Training", url: absoluteUrl(AI_TRAINER_ROUTE) },

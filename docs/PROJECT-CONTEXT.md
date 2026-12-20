@@ -44,7 +44,7 @@ attached, not a separate agency identity.
 | **No MDX** | Next 16 runs Turbopack; the bundled docs state remark/rehype plugins with function options "cannot be used yet with Turbopack, because JavaScript functions can't be passed to Rust". `@next/mdx` also has no frontmatter support. Using `gray-matter` + `marked` + `github-slugger` instead. |
 | **GA4, not Vercel Analytics** | Vercel custom events require the Pro plan, and this entire measurement design is custom events. |
 | **Canonical host is the apex**, no `www` | Production 301s `www` → apex. Canonicals must point at the final URL, never a redirect. |
-| **Pricing: one global floor** | `STARTING_PRICE` in `site.ts` (NPR 49,999 / USD 499). NPR and USD are *separate anchors*, not conversions of each other. Per-service ranges were deleted — contradictory numbers are a footgun. |
+| **Pricing: one starting price per build service** | Owner's decision 2026-12-20, replacing the single global floor. `SERVICE_PRICES` in `site.ts`: website and custom software NPR 100,000, online store 150,000, mobile app 200,000, payment integration 25,000, with USD converted at about NPR 148 and rounded up. Everything else uses `STARTING_PRICE` (NPR 49,999 / USD 499). Always a floor, never a range — contradictory numbers are a footgun. |
 | **No `aggregateRating` / `Review` schema** | Self-authored review markup is the most common cause of a manual action. Add only with real attributable reviews. |
 | **Booking is a link, not an embed** | A scheduler iframe is 200–500KB of third-party JS on a page whose entire job is conversion. |
 | **WhatsApp is an anchor, not the official widget** | The widget is ~40KB of JS and cookies to do a hyperlink's job. |
@@ -845,3 +845,24 @@ would be false). Payments (x402, MPP, UCP, ACP, AP2) need a real paid
 product and payment accounts from the owner. DNS-AID needs DNS records on
 the Cloudflare zone (owner's account).
 
+
+---
+
+## 26. Build offers, e-commerce rules and Makura — 2026-12-20
+
+- **Tenth service:** `ecommerce-development`. Page text uses `SERVICE_COUNT`
+  from `services/index.ts`; never write the number by hand again.
+- **Prices** come from `SERVICE_PRICES` through `servicePrice()` and
+  `pricingSummary()`. The only literal copy is in
+  `blog/posts/custom-software-cost-nepal.md`.
+- **E-commerce rules:** `src/content/ecommerce-rules/index.ts` feeds
+  `/ecommerce-rules-checker`; the guide post explains the same rules. Both were
+  written from the official Nepali Act 2081, Directive 2082 and the Department's
+  notice of 1 Bhadra 2083, because secondary summaries disagree on the fines.
+  Change both together if the law changes.
+- **Makura Creations is employment history, not the seller.** The owner sells
+  under his own name. Makura stays on /about, the timeline, `employer` schema
+  and the /work automation case study; it does not belong in service copy,
+  keywords, client lists or `llms.txt`.
+- **Blog tables stay inside the reading column.** The old 6rem bleed cut off the
+  first column once posts had a sidebar.

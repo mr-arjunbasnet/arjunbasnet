@@ -28,7 +28,7 @@ export const AGENT_TOOLS: ToolDef[] = [
   {
     name: "list_services",
     title: "List services",
-    description: "List every service Arjun Basnet offers (nine service lines plus AI training) with a one-line summary, starting price and page URL.",
+    description: "List every service Arjun Basnet offers (every service line plus AI training) with a one-line summary, starting price and page URL.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   },

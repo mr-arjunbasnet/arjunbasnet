@@ -11,7 +11,8 @@
  * them only when real, attributable client reviews exist.
  */
 
-import { SITE, SCHEMA_ID, STARTING_PRICE, absoluteUrl } from "@/content/site";
+import { SITE, SCHEMA_ID, absoluteUrl } from "@/content/site";
+import { servicePrice } from "@/content/services/index";
 import type {
   AnswerBlock,
   Faq,
@@ -73,6 +74,7 @@ export function personSchema(): Json {
       "Answer Engine Optimization",
       "Generative Engine Optimization",
       "Web Development",
+      "Ecommerce Development",
       "Mobile App Development",
       "AI Automation",
       "Custom Software Development",
@@ -226,6 +228,7 @@ export function answersForRoute(
 
 export function serviceSchema(service: Service): Json {
   const url = absoluteUrl(`/services/${service.slug}`);
+  const price = servicePrice(service);
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -251,12 +254,12 @@ export function serviceSchema(service: Service): Json {
         priceSpecification: {
           "@type": "PriceSpecification",
           priceCurrency: "NPR",
-          minPrice: STARTING_PRICE.npr,
+          minPrice: price.npr,
           valueAddedTaxIncluded: false,
         },
         availability: "https://schema.org/InStock",
         url: absoluteUrl(`/contact?service=${service.slug}`),
-        description: `Starting from NPR ${STARTING_PRICE.npr.toLocaleString("en-US")}. Scoped and quoted per project.`,
+        description: `Starting from NPR ${price.npr.toLocaleString("en-US")}. Scoped and quoted per project.`,
       },
       {
         "@type": "Offer",
@@ -264,12 +267,12 @@ export function serviceSchema(service: Service): Json {
         priceSpecification: {
           "@type": "PriceSpecification",
           priceCurrency: "USD",
-          minPrice: STARTING_PRICE.usd,
+          minPrice: price.usd,
           valueAddedTaxIncluded: false,
         },
         availability: "https://schema.org/InStock",
         url: absoluteUrl(`/contact?service=${service.slug}`),
-        description: `Starting from USD ${STARTING_PRICE.usd.toLocaleString("en-US")} for international engagements.`,
+        description: `Starting from USD ${price.usd.toLocaleString("en-US")} for international engagements.`,
       },
     ],
     ...(service.deliverables.length
@@ -399,7 +402,7 @@ export function webPageSchema(input: {
 }
 
 /**
- * A Service that is not one of the nine service-page objects — used by the
+ * A Service that is not one of the service-page objects — used by the
  * AI training pillar. Provider is the Person (it is training delivered by
  * him), area is Nepal with online delivery, and the offer carries no price
  * because sessions are scoped per engagement.

@@ -38,7 +38,7 @@ export const SEARCH_DOCUMENTATION = "https://developers.cloudflare.com/ai-search
 
 export const searchEndpointTemplate = () => `${abs("search")}?q={query}`;
 
-export const AGENT_DESCRIPTION = `${SITE.name} is a digital and AI consultant in ${SITE.address.locality}, Nepal. Agents can search the site, read any page as Markdown, look up the nine service lines and AI training, and request a consultation appointment on a visitor's behalf.`;
+export const AGENT_DESCRIPTION = `${SITE.name} is a digital and AI consultant in ${SITE.address.locality}, Nepal. Agents can search the site, read any page as Markdown, look up the service lines and AI training, and request a consultation appointment on a visitor's behalf.`;
 
 export const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",

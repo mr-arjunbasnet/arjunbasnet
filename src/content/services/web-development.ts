@@ -1,4 +1,5 @@
 import type { Service } from "../types.ts";
+import { SERVICE_PRICES, priceLabel } from "../site.ts";
 
 export const webDevelopment: Service = {
   slug: "web-development",
@@ -6,6 +7,7 @@ export const webDevelopment: Service = {
   navLabel: "Web Development",
   group: "build",
   order: 6,
+  startingPrice: SERVICE_PRICES.website,
   featured: true,
   icon: "Globe",
   serviceType: "Web Development",
@@ -37,9 +39,9 @@ export const webDevelopment: Service = {
   answers: [
     {
       id: "website-cost-nepal",
-      question: "What determines the cost of a website?",
+      question: "How much does a website cost in Nepal?",
       answer:
-        "Website cost in Nepal is driven by 3 variables, and page count matters least of the 3. What actually moves the number is custom functionality — a booking system, a payment integration, a content management workflow — because each carries design, build, and testing effort that a brochure page does not. Payment integration through eSewa, Khalti, or a card gateway adds meaningfully on its own, since it has to be tested against real transactions rather than assumed working. The third variable is content readiness: projects where copy and photography exist at kickoff finish noticeably faster than ones where writing happens alongside development. Ongoing cost is worth asking about before you commit, and it differs by platform. A statically generated Next.js site carries no plugin licences and no recurring security patching, which is not true of a plugin-heavy WordPress build. Each site is scoped and quoted against what it genuinely needs.",
+        `A website from me starts from ${priceLabel(SERVICE_PRICES.website)}, and 3 variables move it up from there. Page count matters least of the 3. What actually moves the number is custom functionality — a booking system, a payment integration, a content management workflow — because each carries design, build, and testing effort that a brochure page does not. Payment integration through eSewa, Khalti, or a card gateway adds meaningfully on its own, since it has to be tested against real transactions; it starts from ${priceLabel(SERVICE_PRICES.paymentIntegration)}. The third variable is content readiness: projects where copy and photography exist at kickoff finish noticeably faster than ones where writing happens alongside development. Ongoing cost is worth asking about before you commit, and it differs by platform. A statically generated Next.js site carries no plugin licences and no recurring security patching, which is not true of a plugin-heavy WordPress build.`,
       primaryRoute: "/services/web-development",
     },
     {
@@ -74,7 +76,7 @@ export const webDevelopment: Service = {
       id: "faq-web-ecommerce",
       question: "Can you build e-commerce with Nepali payment gateways?",
       answer:
-        "Yes — eSewa, Khalti, and card gateways including Stripe for international sales. Payment integration adds meaningfully to timeline and cost because it needs careful testing against real transactions, so it is scoped separately rather than bundled in.",
+        `Yes. eSewa, Khalti and Fonepay for customers in Nepal, and card payments through a gateway your bank or provider supports. Payment integration starts from ${priceLabel(SERVICE_PRICES.paymentIntegration)} and is quoted separately, because it needs careful testing against real transactions. A full shop is the online store service, which starts from ${priceLabel(SERVICE_PRICES.onlineStore)}.`,
     },
   ],
 
@@ -150,7 +152,7 @@ export const webDevelopment: Service = {
         "Platform delivery for an established education organisation with a nationwide audience.",
     },
   ],
-  relatedServices: ["seo-services", "mobile-app-development", "custom-software-development"],
+  relatedServices: ["ecommerce-development", "seo-services", "custom-software-development"],
   publishedAt: "2026-07-25",
-  updatedAt: "2026-07-25",
+  updatedAt: "2026-12-20",
 };

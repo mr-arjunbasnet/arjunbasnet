@@ -108,6 +108,8 @@ export interface Service {
   heroImage?: ImageRef;
   order: number;
   featured: boolean;
+  /** From SERVICE_PRICES in site.ts. Omit to use the default STARTING_PRICE. */
+  startingPrice?: { npr: number; usd: number };
   publishedAt: string;
   /** ISO date — drives sitemap lastModified. */
   updatedAt: string;

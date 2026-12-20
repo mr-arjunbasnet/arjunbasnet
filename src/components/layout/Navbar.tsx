@@ -7,14 +7,14 @@ import { useState, useEffect, useRef } from "react";
 import { Menu, X, ChevronDown, ArrowRight, GraduationCap } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { NAV_LINKS } from "@/content/nav";
-import { SERVICE_GROUPS, getServicesByGroup } from "@/content/services/index";
+import { SERVICE_GROUPS, getServicesByGroup, SERVICE_COUNT } from "@/content/services/index";
 import LogoMark from "@/components/ui/LogoMark";
 import ServiceIcon from "@/components/ui/ServiceIcon";
 
 /*
  * Header. Brand lockup (mark + ARJUN wordmark, guidelines §03 "compact" —
  * the slogan would fall below its minimum size at header height), the
- * primary links, and a mega menu under Services listing all nine by group
+ * primary links, and a mega menu under Services listing every service by group
  * with their taglines. The menu is a real disclosure: a button with
  * aria-expanded, opens on hover/focus on desktop and as an accordion inside
  * the mobile sheet, closes on Escape, outside click and navigation.
@@ -158,7 +158,7 @@ export default function Navbar() {
                   AI training for teams and institutions
                 </Link>
                 <Link href="/services" onClick={() => setMega(false)} className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
-                  Compare all nine services <ArrowRight size={14} aria-hidden />
+                  Compare all {SERVICE_COUNT} services <ArrowRight size={14} aria-hidden />
                 </Link>
               </div>
             </div>
@@ -225,7 +225,7 @@ export default function Navbar() {
                   </ul>
                 </div>
               ))}
-              <Link href="/services" className="text-sm font-medium text-primary">Compare all nine services →</Link>
+              <Link href="/services" className="text-sm font-medium text-primary">Compare all {SERVICE_COUNT} services →</Link>
             </div>
           )}
           {links.filter((l) => l.href !== "/services").map((l) => (

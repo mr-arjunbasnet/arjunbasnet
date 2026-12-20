@@ -63,7 +63,6 @@ export const metadata: Metadata = {
     "n8n Automation Specialist",
     "Claude API workflows",
     "AI workflow engineer",
-    "Makura Creations",
     "Cricket Nepal digital",
     "Kathmandu software developer",
     "PSC TSC preparation platform",
