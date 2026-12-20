@@ -3,6 +3,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { Marked } from "marked";
 import GithubSlugger from "github-slugger";
+import { SERVICE_PRICES, formatNpr, priceLabel } from "../site.ts";
 import type { BlogPost, BlogPostMeta, BlogCluster } from "../types.ts";
 
 /**
@@ -83,8 +84,23 @@ function createRenderer() {
   return { marked, toc };
 }
 
-function readPost(filename: string): BlogPost {
+/**
+ * `{{price:website}}` becomes "NPR 100,000 / USD 700" and `{{npr:website}}`
+ * becomes "NPR 100,000", anywhere in a post including frontmatter, so posts
+ * quote SERVICE_PRICES instead of copying it. An unknown key fails the build.
+ * Every read of a post file goes through here.
+ */
+function readRaw(filename: string): string {
   const raw = fs.readFileSync(path.join(POSTS_DIR, filename), "utf8");
+  return raw.replace(/\{\{(price|npr):(\w+)\}\}/g, (token, kind: string, key: string) => {
+    const price = SERVICE_PRICES[key as keyof typeof SERVICE_PRICES];
+    if (!price) throw new Error(`${filename}: unknown price token ${token}`);
+    return kind === "npr" ? formatNpr(price.npr) : priceLabel(price);
+  });
+}
+
+function readPost(filename: string): BlogPost {
+  const raw = readRaw(filename);
   const { data, content } = matter(raw);
   const { marked, toc } = createRenderer();
   // Every table gets a scroll container so a wide table scrolls inside its
@@ -113,7 +129,7 @@ export function getAllPostMeta(): BlogPostMeta[] {
     .readdirSync(POSTS_DIR)
     .filter((f) => f.endsWith(".md"))
     .map((filename) => {
-      const raw = fs.readFileSync(path.join(POSTS_DIR, filename), "utf8");
+      const raw = readRaw(filename);
       const { data } = matter(raw);
       return {
         ...(data as Omit<BlogPostMeta, "slug">),

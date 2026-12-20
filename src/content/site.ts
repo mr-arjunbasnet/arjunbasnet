@@ -114,8 +114,8 @@ export const STARTING_PRICE: Price = { npr: 49999, usd: 499 };
  * the single global floor for these lines only.
  *
  * USD is the rupee figure at about NPR 148 to the dollar (2026-12-20), rounded
- * up to a clean number. Prices appear nowhere else as literals except
- * blog/posts/custom-software-cost-nepal.md, which is markdown.
+ * up to a clean number. Prices appear nowhere else as literals: posts use
+ * the {{price:website}} token (see blog/index.ts).
  */
 export const SERVICE_PRICES = {
   website: { npr: 100000, usd: 700 },

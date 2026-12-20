@@ -853,8 +853,8 @@ the Cloudflare zone (owner's account).
 - **Tenth service:** `ecommerce-development`. Page text uses `SERVICE_COUNT`
   from `services/index.ts`; never write the number by hand again.
 - **Prices** come from `SERVICE_PRICES` through `servicePrice()` and
-  `pricingSummary()`. The only literal copy is in
-  `blog/posts/custom-software-cost-nepal.md`.
+  `pricingSummary()`. Posts write
+  `{{price:website}}` or `{{npr:website}}`, filled in by `blog/index.ts`.
 - **E-commerce rules:** `src/content/ecommerce-rules/index.ts` feeds
   `/ecommerce-rules-checker`; the guide post explains the same rules. Both were
   written from the official Nepali Act 2081, Directive 2082 and the Department's
