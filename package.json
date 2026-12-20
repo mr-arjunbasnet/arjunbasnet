@@ -9,7 +9,8 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "check:tokens": "! grep -rn '\\[#' src/components src/app --include=*.tsx | grep -v '/melos/' | grep -v 'opengraph-image\\|icon.tsx\\|apple-icon' | grep -v 'WhatsAppFab'",
-    "validate:content": "node scripts/validate-content.ts"
+    "validate:content": "node scripts/validate-content.ts",
+    "indexnow": "node scripts/indexnow.ts"
   },
   "dependencies": {
     "@ffmpeg/ffmpeg": "^0.12.15",

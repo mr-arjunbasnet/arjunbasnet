@@ -17,7 +17,7 @@ export const CLIPSTACK = {
      manager macOS, Win+V for Mac — and stay inside the SERP width. */
   title: "ClipStack — Free Clipboard History & Clipboard Manager for Mac",
   description:
-    "macOS forgets the moment you copy again. ClipStack keeps a searchable clipboard history on your Mac — text, links, images, files, colours — pasted back with one shortcut. Free, private, no account.",
+    "Searchable clipboard history for your Mac: text, links, images, files and colours, pasted back with one shortcut. Bookmarks never expire. Free, private, no account.",
   ogDescription:
     "Win+V for Mac, done properly. Press ⌘⇧V, find anything you've copied, paste it. Everything stays on your Mac.",
   keywords: [
@@ -52,9 +52,9 @@ export const HERO = {
   h1: ["Everything you copy,", "one shortcut away."],
   lead: (
     <>
-      macOS remembers exactly one thing you copied. ClipStack remembers all of
-      them — text, links, images, files, colours — searchable, private, and
-      pasted back with <kbd>⌘⇧V</kbd>.
+      Copy something new and the last thing you copied is replaced. ClipStack
+      remembers all of them — text, links, images, files, colours — searchable,
+      private, and pasted back with <kbd>⌘⇧V</kbd>.
     </>
   ),
   primary: "Download for Mac",
@@ -63,12 +63,12 @@ export const HERO = {
 
 export const PROBLEM = {
   eyebrow: "The problem",
-  h2: "On a Mac, the clipboard forgets the moment you copy again.",
+  h2: "Copy again, and the last thing you copied is gone.",
   lead: (
     <>
-      Windows has had <kbd>Win</kbd>+<kbd>V</kbd> since 2018. macOS still holds
-      a single item — copy something else and the previous one is gone for
-      good.
+      On macOS 14 and 15 the clipboard holds a single item. macOS 26 added a
+      basic history inside Spotlight, but it is off until you turn it on, and
+      items expire after seven days at most.
     </>
   ),
   bullets: [
@@ -77,8 +77,8 @@ export const PROBLEM = {
     "You need three things from one page in another form — so you tab back and forth six times.",
     "The colour you copied from Figma an hour ago, the file you copied from Finder, the code snippet from a chat: all overwritten, none retrievable.",
     <>
-      Nothing in macOS shows you <em>what</em> is on the clipboard before you
-      paste it.
+      You keep a few things you paste every week, and there is nowhere to pin
+      them so they <em>stay</em>.
     </>,
   ] as ReactNode[],
   calloutTitle: "What it costs.",
@@ -257,6 +257,22 @@ export const FAQS: {
           Terminal run <code>xattr -dr com.apple.quarantine /Applications/ClipStack.app</code> and open it.
         </p>
       </>
+    ),
+  },
+  {
+    id: "faq-spotlight",
+    question: "macOS 26 has clipboard history in Spotlight. Why use ClipStack?",
+    answerText:
+      "If you only need to find something you copied recently, Apple's version may be enough, and it is already on your Mac. It is off by default, and from macOS 26.1 you can keep items for 30 minutes, 8 hours or 7 days. ClipStack adds bookmarks that never expire and can be named, its own global shortcut, apps you choose to exclude, paste as plain text, and support for macOS 14 and 15.",
+    answer: (
+      <p>
+        If you only need to find something you copied recently, Apple&apos;s
+        version may be enough, and it is already on your Mac. It is off by
+        default, and from macOS 26.1 you can keep items for 30 minutes, 8 hours
+        or 7 days. ClipStack adds bookmarks that never expire and can be named,
+        its own global shortcut, apps you choose to exclude, paste as plain
+        text, and support for macOS 14 and 15.
+      </p>
     ),
   },
   {

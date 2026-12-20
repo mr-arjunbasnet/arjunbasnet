@@ -24,7 +24,7 @@ export const PRODUCTS: Product[] = [
     name: "ClipStack",
     tagline: "Clipboard history for your Mac.",
     description:
-      "macOS remembers one thing you copied. ClipStack remembers all of them — text, links, images, files, colours — searchable, private, and pasted back with ⌘⇧V. Free, no account.",
+      "Copy something new and the last thing is replaced. ClipStack remembers all of them — text, links, images, files, colours — searchable, private, and pasted back with ⌘⇧V. Free, no account.",
     href: "/product/clipstack",
     platform: "macOS 14 and later · Apple silicon and Intel",
     price: "Free",

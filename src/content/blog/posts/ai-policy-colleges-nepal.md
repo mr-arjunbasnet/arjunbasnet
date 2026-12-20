@@ -3,6 +3,7 @@ title: "AI Policy for Colleges in Nepal: What the AI-Detection Row Should Teach 
 seoTitle: "AI Policy for Colleges in Nepal After the AI-Detection Row"
 description: "Nepali students are taking AI-detection scores to the Supreme Court. Why a detector score cannot decide a case, and a one-page AI policy any college can adopt."
 publishedAt: "2026-12-13"
+updatedAt: "2026-12-20"
 cluster: "ai-training"
 readingMinutes: 10
 tags: ["AI policy", "higher education", "colleges", "AI detection", "academic integrity", "Nepal"]
@@ -15,7 +16,7 @@ keywords:
   - "AI training for colleges Nepal"
   - "AI for universities Nepal"
 keyTakeaways:
-  - "In November 2026 six students of Nepal Law Campus petitioned the Supreme Court over Tribhuvan University's use of AI-detection software; the court's administration first refused to register the writ, then a bench ordered it registered."
+  - "In November 2026 six students of Nepal Law Campus petitioned the Supreme Court over Tribhuvan University's use of AI-detection software; the court's administration first refused to register the writ, then a bench ordered it registered, and on 25 November the court told the government and the university to reply in writing within 15 days."
   - "An AI-detection score should trigger a conversation, not a verdict: one petitioner reported that iThenticate flagged 4% of his own self-written article as AI while other tools found none, and a 2023 Stanford study found that detectors labelled more than half of essays by non-native English writers as AI-generated."
   - "A workable college AI policy in Nepal does five things: it marks each assessment as AI-free, AI-assisted or AI-open; it requires students to declare AI help; it accepts drafts and version history as evidence; it gives a flagged student a hearing before any penalty; and it bans student data in consumer AI accounts."
   - "Students writing a thesis in Nepal in 2026 should keep every draft, their notes and their document version history, and declare any AI use for language editing, because those records are the strongest defence if a detector flags their work."
@@ -46,7 +47,7 @@ faqs:
     answer: "A blanket ban is hard to enforce and leaves graduates unprepared for workplaces that already use AI daily. Exams are different: Tribhuvan University banned AI in examinations in 2024, which is reasonable for invigilated tests. For coursework and research, a policy that marks which tasks allow AI and requires declaration is fairer and easier to defend."
 ---
 
-In November 2026 a dispute that had been building in Nepali campuses for two years reached the Supreme Court. Six students of Nepal Law Campus, part of Tribhuvan University, filed a writ petition challenging the university's use of AI-detection software in academic assessment. The court's administration initially refused to register it. A bench then overturned that refusal and ordered it registered.
+In November 2026 a dispute that had been building in Nepali campuses for two years reached the Supreme Court. Six students of Nepal Law Campus, part of Tribhuvan University, filed a writ petition challenging the university's use of AI-detection software in academic assessment. The court's administration initially refused to register it. A bench then overturned that refusal and ordered it registered. On 25 November the court issued a show-cause order, giving the government, the university and the other respondents 15 days to reply in writing.
 
 Whatever the court eventually decides, every college in Nepal now faces the question the case raises: **what should a fair AI policy for students and faculty actually say?** This post sets out what happened, why a detector score cannot carry a decision on its own, and a one-page policy outline that a college can adapt this term.
 
@@ -61,8 +62,9 @@ I write as an AI trainer who works with schools, colleges and organisations, not
 | 2026 | TU's Institute of Medicine introduces an *AI Policy 2026* covering patient data, academic integrity and human oversight | IOM website |
 | 13 November 2026 | Six Nepal Law Campus students file a writ petition seeking, among other things, an expert study committee and the suspension of AI detection until it reports | Kathmandu Post, 25 November 2026 |
 | November 2026 | The Supreme Court administration refuses to register the petition; a bench of Justice Sunil Kumar Pokharel overturns that and orders registration, and a preliminary hearing is scheduled | Onlinekhabar, 23 November 2026; Kathmandu Post, 25 November 2026 |
+| 25 November 2026 (9 Mangsir 2083) | A single bench of Justice Dr. Ratna Bahadur Bagchand issues a show-cause order: written replies within 15 days, and both sides called for a hearing on Mangsir 14 on whether to grant an interim order | [Ratopati, 25 November 2026](https://www.ratopati.com/story/607602/supreme-court-issues-show-cause-order-in-writ-petition-against-tribhuvan-universitys-anti-plagiarism-rules) |
 
-As of 13 December 2026 I have not found a report of a ruling. Check the latest news before relying on the status of the case.
+As of 20 December 2026 I have not found a report of what the Mangsir 14 hearing decided, or of a final ruling. Check the latest news before relying on the status of the case.
 
 Two details from the reporting matter for any college writing a policy.
 
@@ -142,4 +144,4 @@ A half-day for faculty, plus a separate two-hour session for the integrity commi
 
 Where outside help is useful is in facilitating the first policy discussion, running faculty sessions on assessment and safe use, and giving the integrity committee a neutral briefing on detection. Those are among the formats I run as an [AI trainer in Nepal](/ai-trainer-nepal). For the habits that make any AI rollout stick after the first session, see [how to introduce AI to your team](/blog/introduce-ai-to-your-team).
 
-*Sources: Sajana Baral, "AI detection woes drive students to court. Universities search for answers", Kathmandu Post, 25 November 2026; Bibek Dahal and Sarah Elaine Eaton, "Your thesis was flagged as AI-written. Now what?", Kathmandu Post, 24 November 2026; "Supreme Court orders registration of AI-related writ against Tribhuvan University", Onlinekhabar, 23 November 2026; Elets eGov, November 2026; "TU bans AI use in exams", RSS via Onlinekhabar, 25 September 2024; Institute of Medicine, AI Policy 2026 announcement; Liang et al., "GPT detectors are biased against non-native English writers", Patterns, 2023; OpenAI, July 2023 update on its AI classifier; Turnitin guidance on its AI writing indicator. Read 13 December 2026.*
+*Sources: Sajana Baral, "AI detection woes drive students to court. Universities search for answers", Kathmandu Post, 25 November 2026; Bibek Dahal and Sarah Elaine Eaton, "Your thesis was flagged as AI-written. Now what?", Kathmandu Post, 24 November 2026; "Supreme Court orders registration of AI-related writ against Tribhuvan University", Onlinekhabar, 23 November 2026; Ratopati, 25 November 2026 (in Nepali); Elets eGov, November 2026; "TU bans AI use in exams", RSS via Onlinekhabar, 25 September 2024; Institute of Medicine, AI Policy 2026 announcement; Liang et al., "GPT detectors are biased against non-native English writers", Patterns, 2023; OpenAI, July 2023 update on its AI classifier; Turnitin guidance on its AI writing indicator. Read 13 and 20 December 2026.*
