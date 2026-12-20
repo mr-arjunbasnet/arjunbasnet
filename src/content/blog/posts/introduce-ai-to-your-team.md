@@ -90,7 +90,8 @@ The session should cover how to brief a model properly, how to check output
 before acting on it, and what the tool is bad at. That last part is not
 pessimism — a team that knows the failure modes trusts the tool appropriately,
 which is what you want. A team that thinks it is magic will eventually act on a
-confident wrong answer.
+confident wrong answer. My [one-day workshop syllabus](/blog/ai-training-syllabus-nepal)
+shows how that fits into a single day.
 
 ## Measure the thing you said you would measure
 

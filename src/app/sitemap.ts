@@ -12,25 +12,29 @@ import { getAllPostMeta } from "@/content/blog/index";
  * rebuild no longer claims every page changed today.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  // Google stops trusting lastmod once it is wrong, so a page with no known
+  // date gets none, and list pages take the date of their newest entry.
+  const newest = (dates: string[]) => new Date(dates.sort().at(-1)!);
+  const servicesUpdated = newest(SERVICES.map((s) => s.updatedAt));
+  const blogUpdated = newest(getAllPostMeta().map((p) => p.updatedAt ?? p.publishedAt));
 
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: absoluteUrl("/"), lastModified: now, changeFrequency: "weekly", priority: 1.0 },
-    { url: absoluteUrl("/services"), lastModified: now, changeFrequency: "weekly", priority: 0.95 },
+    { url: absoluteUrl("/"), lastModified: servicesUpdated, changeFrequency: "weekly", priority: 1.0 },
+    { url: absoluteUrl("/services"), lastModified: servicesUpdated, changeFrequency: "weekly", priority: 0.95 },
     // Pillar page for the AI training entity. High priority: it is the target
     // the AI-cluster posts link up to.
-    { url: absoluteUrl("/ai-trainer-nepal"), lastModified: now, changeFrequency: "monthly", priority: 0.95 },
-    { url: absoluteUrl("/products"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: absoluteUrl("/product/clipstack"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: absoluteUrl("/ai-trainer-nepal"), changeFrequency: "monthly", priority: 0.95 },
+    { url: absoluteUrl("/products"), changeFrequency: "monthly", priority: 0.7 },
+    { url: absoluteUrl("/product/clipstack"), changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/ecommerce-rules-checker"), lastModified: new Date(RULES_CHECKED_ON), changeFrequency: "monthly", priority: 0.85 },
-    { url: absoluteUrl("/work"), lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: absoluteUrl("/about"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: absoluteUrl("/research"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: absoluteUrl("/blog"), lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: absoluteUrl("/faq"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: absoluteUrl("/contact"), lastModified: now, changeFrequency: "yearly", priority: 0.7 },
+    { url: absoluteUrl("/work"), changeFrequency: "weekly", priority: 0.9 },
+    { url: absoluteUrl("/about"), changeFrequency: "monthly", priority: 0.8 },
+    { url: absoluteUrl("/research"), changeFrequency: "monthly", priority: 0.7 },
+    { url: absoluteUrl("/blog"), lastModified: blogUpdated, changeFrequency: "weekly", priority: 0.9 },
+    { url: absoluteUrl("/faq"), changeFrequency: "monthly", priority: 0.8 },
+    { url: absoluteUrl("/contact"), changeFrequency: "yearly", priority: 0.7 },
     // Previously missing from the sitemap despite being a real indexable page.
-    { url: absoluteUrl("/product/melos"), lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: absoluteUrl("/product/melos"), changeFrequency: "monthly", priority: 0.6 },
   ];
 
   const serviceRoutes: MetadataRoute.Sitemap = SERVICES.map((service) => ({

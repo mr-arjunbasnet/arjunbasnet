@@ -134,5 +134,8 @@ reason to invest in the transferable skill rather than the brand loyalty.
 
 In workshops this comparison usually takes fifteen minutes, and the remaining
 time goes on briefing and verification, which is where the actual gains are.
-If that is useful for your team, [that is what the sessions
+For a small business choosing what to pay for, I have listed
+[which AI tools earn their subscription](/blog/ai-tools-small-business-nepal), and
+[how to get more from the plan you already have](/blog/ai-token-optimization-hacks).
+If a session would be useful for your team, [that is what the sessions
 cover](/ai-trainer-nepal).

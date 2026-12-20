@@ -93,6 +93,8 @@ And anything that changes every few months for good business reasons. Automation
 
 Ask the person who performs each task — not their manager — how long it takes and how often. The answers differ more than you would expect, and the person doing the work is the one who is right.
 
+If you want to compare with businesses like yours, here are [ten Nepali business types and the first thing each automates](/blog/ai-automation-examples-nepal).
+
 Then pick the largest number of hours per week, not the most interesting problem. The most impressive-sounding automation is frequently not the one that pays for itself.
 
 Build that one end to end, run it alongside the manual process for a week or two so the exceptions surface, and only then scope the second. That way the second is scoped against evidence rather than a projection.

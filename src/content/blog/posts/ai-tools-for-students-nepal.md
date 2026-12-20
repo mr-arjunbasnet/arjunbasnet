@@ -61,7 +61,8 @@ single highest-value use and almost nobody talks about it.
 **Generating practice questions.** Paste in your syllabus unit and ask for
 twenty short questions, then answer them without looking. This works well
 because you are still doing the thinking — the tool is only producing the
-prompts.
+prompts. If the questions come back too vague, one of these
+[six prompting frameworks](/blog/ai-prompting-frameworks) usually fixes it.
 
 **Attacking your own argument.** Paste in your draft thesis statement and ask
 what a hostile examiner would say. The output is often blunt in a way that

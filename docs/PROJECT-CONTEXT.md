@@ -870,3 +870,11 @@ the Cloudflare zone (owner's account).
   the gateways' own documents (sources listed at the top of the file). No
   gateway commission is stated anywhere, because no provider publishes one.
   `proof` is empty on purpose: /work has no payment project.
+
+## 27. Indexing fixes — 2026-12-20
+
+- **Related posts** are the next three in the same cluster, wrapping round, not
+  the newest three. Every post gets links; do not go back to "newest".
+- **Sitemap `lastmod`** is a real content date or absent, never the build time.
+- **Temporary redirects** for the AI training and courses pages that were live
+  briefly on 2026-10-01 sit in `next.config.ts`. Delete each when its page ships.

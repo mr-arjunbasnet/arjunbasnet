@@ -5,7 +5,7 @@ import Image from "next/image";
 import { ArrowLeft, Clock } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
 import { SITE, absoluteUrl } from "@/content/site";
-import { getAllPostMeta, getPost, getCluster } from "@/content/blog/index";
+import { getAllPostMeta, getPostsByCluster, getPost, getCluster } from "@/content/blog/index";
 import { getService } from "@/content/services/index";
 import { publicFileExists } from "@/lib/media";
 import PostCard from "@/components/blog/PostCard";
@@ -73,15 +73,12 @@ export default async function BlogPostPage({
   const hero =
     meta.heroImage && publicFileExists(meta.heroImage.src) ? meta.heroImage : null;
 
-  // Related: same cluster first, then posts sharing a service, newest first,
-  // never self. Three is enough to keep a reader moving without a wall.
-  const others = getAllPostMeta().filter((p) => p.slug !== slug);
-  const relatedPosts = [
-    ...others.filter((p) => p.cluster === meta.cluster),
-    ...others.filter(
-      (p) => p.cluster !== meta.cluster && p.serviceSlugs.some((s) => meta.serviceSlugs.includes(s)),
-    ),
-  ].slice(0, 3);
+  // Related: the next three posts in the same cluster, wrapping round, so
+  // every post is linked from three others. "Newest three" left older posts
+  // with no links but the /blog list, and Google did not index several.
+  const siblings = getPostsByCluster(meta.cluster);
+  const at = siblings.findIndex((p) => p.slug === slug);
+  const relatedPosts = [...siblings.slice(at + 1), ...siblings.slice(0, at)].slice(0, 3);
 
   const postingSchema = {
     "@context": "https://schema.org",

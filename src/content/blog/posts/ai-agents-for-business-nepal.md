@@ -79,7 +79,7 @@ Agents earn their cost where **the inputs vary and some judgement is needed betw
 
 ## Five jobs agents do well today
 
-These are the use cases where I have seen agents run reliably in small and mid-sized organisations, including in Nepal.
+These are the use cases where I have seen agents run reliably in small and mid-sized organisations, including in Nepal. For simpler, rule-based work, see [what ten kinds of Nepali business automate first](/blog/ai-automation-examples-nepal).
 
 ### 1. Enquiry triage
 

@@ -62,6 +62,7 @@ export default function Footer() {
             {PRODUCTS.map((p) => (
               <li key={p.slug}><Link href={p.href as Route} className={item}>{p.name}</Link></li>
             ))}
+            <li><Link href="/ecommerce-rules-checker" className={item}>Online store rules checker</Link></li>
             <li><Link href="/products" className={item}>All products</Link></li>
           </Col>
 
