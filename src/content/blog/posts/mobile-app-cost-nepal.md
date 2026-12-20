@@ -72,7 +72,7 @@ Payments, offline use, live tracking, chat and extra types of user are priced on
 
 **Working offline.** If people fill in forms where there is no signal, the app has to store the data and sort out conflicts when it reconnects. Many field apps in Nepal need this, and it is a large part of their cost.
 
-**Payments.** Each gateway starts from {{price:paymentIntegration}}. If you sell digital content inside the app, Apple and Google generally require their own payment systems, and they take a share. Find that out before you set your prices.
+**Payments.** Each gateway starts from {{price:paymentIntegration}}; see [payment gateway integration](/services/payment-gateway-integration) for what that covers. If you sell digital content inside the app, Apple and Google generally require their own payment systems, and they take a share. Find that out before you set your prices.
 
 **Live features.** Maps with moving riders, chat and video need servers that run all day.
 

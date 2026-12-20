@@ -123,7 +123,7 @@ export default function Navbar() {
             <div
               id="services-mega"
               hidden={!mega}
-              className="absolute top-full left-1/2 mt-3 w-[min(920px,calc(100vw-2rem))] -translate-x-1/2 rounded-[20px] border border-border bg-white p-6 shadow-[0_24px_60px_rgb(34_26_92/0.18)]"
+              className="absolute top-full left-1/2 mt-3 max-h-[calc(100dvh-5rem)] w-[min(920px,calc(100vw-2rem))] overflow-y-auto -translate-x-1/2 rounded-[20px] border border-border bg-white p-6 shadow-[0_24px_60px_rgb(34_26_92/0.18)]"
             >
               <div className="grid grid-cols-3 gap-6">
                 {SERVICE_GROUPS.map((group) => (

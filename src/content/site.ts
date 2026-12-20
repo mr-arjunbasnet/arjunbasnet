@@ -122,7 +122,7 @@ export const SERVICE_PRICES = {
   onlineStore: { npr: 150000, usd: 1050 },
   mobileApp: { npr: 200000, usd: 1400 },
   customSoftware: { npr: 100000, usd: 700 },
-  /** An add-on to a site or app, not a service line of its own. */
+  /** Per gateway. Its own service page since 2026-12-20. */
   paymentIntegration: { npr: 25000, usd: 175 },
 } as const satisfies Record<string, Price>;
 

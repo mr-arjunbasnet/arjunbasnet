@@ -17,7 +17,7 @@ keyTakeaways:
   - "An online store from Arjun Basnet starts from {{price:onlineStore}}, with one Nepali payment gateway. Each further gateway starts from {{price:paymentIntegration}}."
   - "Photographing, describing and pricing products is often more work than building the store, and most website quotes leave it out."
   - "A store quote in Nepal should say whether it covers the details the e-commerce Act of 2081 asks for, including tax-inclusive prices, return terms, invoices and a complaint form."
-serviceSlugs: ["ecommerce-development", "web-development"]
+serviceSlugs: ["ecommerce-development", "web-development", "payment-gateway-integration"]
 heroImage:
   src: "/media/blog/ecommerce-website-cost-nepal.jpg"
   alt: "A customer holding a phone over a payment terminal showing a QR code"
@@ -76,7 +76,7 @@ A shop with 40 items in one version each is simple. The same 40 items in six siz
 
 The first gateway is in the starting price. Each further one starts from {{price:paymentIntegration}}. The work is in the cases that go wrong: a payment that succeeds after the customer closes the page, a double payment, a partial refund.
 
-Apply for the merchant account early. The gateway company has its own approval process, and your developer cannot speed it up.
+Apply for the merchant account early. The gateway company has its own approval process, and your developer cannot speed it up. The documents eSewa and Khalti ask for are listed on the [payment gateway integration](/services/payment-gateway-integration) page.
 
 ### 3. Delivery rules
 

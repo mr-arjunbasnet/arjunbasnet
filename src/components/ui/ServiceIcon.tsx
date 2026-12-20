@@ -9,6 +9,7 @@ import {
   Code2,
   Compass,
   ShoppingBag,
+  Wallet,
   type LucideIcon,
 } from "lucide-react";
 
@@ -30,6 +31,7 @@ const ICONS: Record<string, LucideIcon> = {
   Code2,
   Compass,
   ShoppingBag,
+  Wallet,
 };
 
 export default function ServiceIcon({

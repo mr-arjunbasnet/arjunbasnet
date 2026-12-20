@@ -406,6 +406,28 @@ function OnlineStore() {
   );
 }
 
+/** Payment gateway — a phone pays, the order receives its tick. */
+function PaymentGateway() {
+  return (
+    <Stage>
+      <rect x="26" y="24" width="42" height="74" rx="7" className="fill-primary" />
+      <rect x="30" y="31" width="34" height="58" rx="3" className="fill-bg" />
+      <rect x="36" y="39" width="22" height="4" rx="2" className="fill-hairline/50" />
+      <rect x="36" y="48" width="15" height="7" rx="2" className="fill-primary/30" />
+      <rect x="36" y="74" width="22" height="9" rx="4.5" className="sa-glow fill-accent" />
+
+      <path d="M74 60 h16" className="stroke-primary/40" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="1 6" />
+      <circle cx="82" cy="60" r="3.5" className="sa-ping fill-accent" />
+
+      <rect x="96" y="34" width="44" height="54" rx="5" className="fill-bg stroke-border" strokeWidth="1.5" />
+      <circle cx="118" cy="51" r="9" className="fill-primary/15" />
+      <path d="M113.5 51 l3.2 3.4 l6 -6.6" className="stroke-primary" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <rect x="104" y="67" width="28" height="4" rx="2" className="sa-type fill-hairline/50" />
+      <rect x="104" y="76" width="18" height="4" rx="2" className="sa-type sa-d1 fill-primary/30" />
+    </Stage>
+  );
+}
+
 const ART: Record<string, () => React.ReactElement> = {
   "seo-services": Seo,
   "answer-engine-optimization": Aeo,
@@ -415,6 +437,7 @@ const ART: Record<string, () => React.ReactElement> = {
   "ecommerce-development": OnlineStore,
   "mobile-app-development": MobileApp,
   "custom-software-development": CustomSoftware,
+  "payment-gateway-integration": PaymentGateway,
   "ai-automation": AiAutomation,
   "it-consulting": ItConsulting,
 };

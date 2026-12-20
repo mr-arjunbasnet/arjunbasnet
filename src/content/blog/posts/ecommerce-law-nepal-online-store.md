@@ -18,7 +18,7 @@ keyTakeaways:
   - "A website that only gives information about or promotes goods and services is not e-commerce under section 2 of Nepal's e-commerce Act. The duties start when buying or selling happens through the site, app or social media marketplace."
   - "Selling online in Nepal without listing, or without the business and product details the Act requires, can bring a fine of NPR 20,000 to 100,000. Fake reviews, misleading advertising and refusing a refund that is due can bring NPR 50,000 to 500,000, six months to three years in prison, or both."
   - "Nepal's 2082 e-commerce Directive allows only payment gateways approved by Nepal Rastra Bank, and requires refunds within seven days and records kept for at least five years."
-serviceSlugs: ["ecommerce-development", "web-development"]
+serviceSlugs: ["ecommerce-development", "web-development", "payment-gateway-integration"]
 heroImage:
   src: "/media/blog/ecommerce-law-nepal-online-store.jpg"
   alt: "A clothing seller writing up an order at a desk with a laptop, parcels and a rail of clothes"
@@ -115,7 +115,7 @@ The practical answer is to make these **fields in the product form**, not text s
 
 ## Payments, invoices and refunds
 
-The Directive says e-commerce businesses must use only digital payment gateways approved by Nepal Rastra Bank. Before you sign up with a provider, check that it is licensed.
+The Directive says e-commerce businesses must use only digital payment gateways approved by Nepal Rastra Bank. Before you sign up with a provider, check that it is licensed. My page on [payment gateway integration](/services/payment-gateway-integration) compares eSewa, Khalti and Fonepay and lists the documents they need.
 
 Section 8 says the buyer must get an invoice and proof of payment straight away. The Directive adds that a sale paid in cash needs an electronic invoice, which affects every store offering cash on delivery.
 

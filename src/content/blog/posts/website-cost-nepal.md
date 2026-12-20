@@ -17,7 +17,7 @@ keyTakeaways:
   - "A business website from Arjun Basnet starts from {{price:website}}. A buyer with a budget below about NPR 50,000 is usually better served by a template site from a freelancer."
   - "Custom features such as bookings, payments and member logins change the price of a website more than the number of pages does."
   - "A .com.np domain is free in Nepal, so the yearly cost of a website is mostly hosting, maintenance and any paid plugins. Ask for all three in writing before you sign."
-serviceSlugs: ["web-development", "seo-services"]
+serviceSlugs: ["web-development", "seo-services", "payment-gateway-integration"]
 heroImage:
   src: "/media/blog/website-cost-nepal.jpg"
   alt: "A notebook with hand-drawn website page layouts beside a phone and a pen"
@@ -74,7 +74,7 @@ It assumes you supply the text and photos. It does not include bookings, payment
 
 **Features.** A booking calendar, a member area or a price calculator is a small piece of software inside the website. Each one has to be designed, built and tested.
 
-**Payments.** Taking money through eSewa, Khalti or Fonepay starts from {{price:paymentIntegration}} on top, because it has to be tested with real transactions, failed payments and refunds.
+**Payments.** Taking money through eSewa, Khalti or Fonepay starts from {{price:paymentIntegration}} on top, because it has to be tested with real transactions, failed payments and refunds. The [payment gateway page](/services/payment-gateway-integration) lists the documents each provider asks for.
 
 **Writing and photography.** If nobody has time to write the pages, someone has to be paid to. This is also the most common reason a finished design sits unpublished.
 

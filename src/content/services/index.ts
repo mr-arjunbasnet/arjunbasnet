@@ -9,6 +9,7 @@ import { webDevelopment } from "./web-development.ts";
 import { ecommerceDevelopment } from "./ecommerce-development.ts";
 import { mobileAppDevelopment } from "./mobile-app-development.ts";
 import { customSoftwareDevelopment } from "./custom-software-development.ts";
+import { paymentGatewayIntegration } from "./payment-gateway-integration.ts";
 import { itConsulting } from "./it-consulting.ts";
 
 /**
@@ -26,10 +27,11 @@ export const SERVICES: Service[] = [
   ecommerceDevelopment,
   mobileAppDevelopment,
   customSoftwareDevelopment,
+  paymentGatewayIntegration,
   itConsulting,
 ].sort((a, b) => a.order - b.order);
 
-/** "ten" — so no page hardcodes how many services there are. */
+/** "eleven" — so no page hardcodes how many services there are. */
 export const SERVICE_COUNT =
   ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][SERVICES.length] ??
   String(SERVICES.length);

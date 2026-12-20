@@ -31,7 +31,8 @@ const ALIASES: Record<string, string[]> = {
   "answer-engine-optimization": ["aeo", "answer engine", "featured snippet", "ai overview", "people also ask"],
   "generative-engine-optimization": ["geo", "generative engine", "chatgpt", "perplexity", "gemini", "cited by ai", "llms.txt"],
   "digital-marketing": ["marketing", "facebook ads", "meta ads", "social media", "google ads", "campaign"],
-  "ecommerce-development": ["e-commerce", "ecommerce", "online store", "online shop", "sell online", "shopify", "woocommerce", "esewa", "khalti", "payment gateway"],
+  "ecommerce-development": ["e-commerce", "ecommerce", "online store", "online shop", "sell online", "shopify", "woocommerce"],
+  "payment-gateway-integration": ["esewa", "khalti", "fonepay", "connectips", "payment", "checkout"],
   "web-development": ["website", "web dev", "web design", "landing page", "next.js", "wordpress"],
   "mobile-app-development": ["mobile", "android", "ios", "iphone", "app dev", "an app", "react native", "flutter"],
   "custom-software-development": ["custom software", "software", "erp", "crm", "portal", "dashboard", "saas", "system"],
@@ -58,7 +59,7 @@ function concierge(q: string): string {
   if (/automat|n8n|workflow|zapier/.test(t)) return `AI automation replaces repetitive work — quoting, reporting, document processing — with workflows built on n8n and Claude. Typical result: a ten-hour weekly cycle down to about two. [AI automation](/services/ai-automation).`;
   if (hit) return `${hit.name}: ${hit.tagline} ${hit.answers[0].answer.split(". ").slice(0, 2).join(". ")}. Read more at /services/${hit.slug} or ask Arjun directly on [WhatsApp](/contact).`;
   if (/where|based|located|location|office|country|city|australia|remote/.test(t)) return `Arjun is based in Kathmandu, Nepal and works remotely with clients in Nepal, Australia and beyond — most projects run entirely over WhatsApp, calls and shared docs. Details on the [about page](/about).`;
-  if (/hello|\bhi\b|hey|help|what do you|what can you/.test(t)) return `I can point you to the right place: ${SERVICE_COUNT} services (SEO, AEO, GEO, digital marketing, websites, online stores, mobile, custom software, AI automation, consulting), AI training, and two free products. What's the problem you're trying to solve?`;
+  if (/hello|\bhi\b|hey|help|what do you|what can you/.test(t)) return `I can point you to the right place: ${SERVICE_COUNT} services (SEO, AEO, GEO, digital marketing, websites, online stores, mobile, custom software, payment gateways, AI automation, consulting), AI training, and two free products. What's the problem you're trying to solve?`;
   return `I'm a simple guide here — for anything specific, Arjun answers fast on WhatsApp. Meanwhile: [services](/services), [AI training](/ai-trainer-nepal), [products](/products), or [contact](/contact).`;
 }
 

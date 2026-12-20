@@ -866,3 +866,7 @@ the Cloudflare zone (owner's account).
   keywords, client lists or `llms.txt`.
 - **Blog tables stay inside the reading column.** The old 6rem bleed cut off the
   first column once posts had a sidebar.
+- **Eleventh service:** `payment-gateway-integration`. Provider facts come from
+  the gateways' own documents (sources listed at the top of the file). No
+  gateway commission is stated anywhere, because no provider publishes one.
+  `proof` is empty on purpose: /work has no payment project.

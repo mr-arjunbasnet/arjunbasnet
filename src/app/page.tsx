@@ -185,13 +185,15 @@ export default function Home() {
                     {services.length} {services.length === 1 ? "service" : "services"}
                   </span>
                 </div>
-                {/* Groups are 4 / 3 / 2 services. A fixed column count leaves an
-                    orphan on one row and a hole on another, so each row takes
-                    its group's size: every row full, the advisory pair wide. */}
+                {/* A fixed column count leaves an orphan on one row and a hole
+                    on another, so each row takes its group's size. Five run
+                    as three and two, with the last card full width on tablet. */}
                 <div
                   className={cn(
                     "grid grid-cols-1 gap-5 sm:grid-cols-2",
-                    services.length >= 4 && "lg:grid-cols-4",
+                    services.length === 5 &&
+                      "sm:*:last:col-span-2 lg:grid-cols-6 lg:*:col-span-2 lg:*:nth-[n+4]:col-span-3 lg:*:last:col-span-3",
+                    services.length >= 4 && services.length !== 5 && "lg:grid-cols-4",
                     services.length === 3 && "lg:grid-cols-3",
                     services.length <= 2 && "lg:grid-cols-2",
                   )}

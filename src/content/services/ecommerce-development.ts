@@ -23,7 +23,6 @@ export const ecommerceDevelopment: Service = {
     "ecommerce website cost Nepal",
     "ecommerce developer Kathmandu",
     "online shop website Nepal",
-    "eSewa Khalti payment integration",
   ],
 
   primaryAnswer: {
@@ -149,7 +148,7 @@ export const ecommerceDevelopment: Service = {
       result: "Five platforms with accounts, roles and personal data, built for slow connections.",
     },
   ],
-  relatedServices: ["web-development", "seo-services", "mobile-app-development"],
+  relatedServices: ["payment-gateway-integration", "web-development", "seo-services"],
   publishedAt: "2026-12-20",
   updatedAt: "2026-12-20",
 };

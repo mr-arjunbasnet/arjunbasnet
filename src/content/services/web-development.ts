@@ -152,7 +152,7 @@ export const webDevelopment: Service = {
         "Platform delivery for an established education organisation with a nationwide audience.",
     },
   ],
-  relatedServices: ["ecommerce-development", "seo-services", "custom-software-development"],
+  relatedServices: ["ecommerce-development", "payment-gateway-integration", "seo-services"],
   publishedAt: "2026-07-25",
   updatedAt: "2026-12-20",
 };
