@@ -47,7 +47,7 @@ This post is the answer I give in person. It covers what actually moves the pric
 
 Custom software from me starts at **{{price:customSoftware}}**. That is a floor, not a typical price. It buys a small, well-defined tool: a single-purpose internal system with one or two user types, no integrations, and no data to migrate.
 
-Everything above the floor is explained by the five drivers below. I do not publish per-project price bands, because a band without the drivers behind it is a number that will be wrong for you, and wrong numbers are how projects start badly. If you want to know [when custom software is worth it at all](/blog/build-vs-buy-custom-software), read that first; the answer is sometimes "it is not".
+Everything above the floor is explained by the five drivers below. I do not publish per-project price bands, because a band without the drivers behind it is a number that will be wrong for you, and wrong numbers are how projects start badly. If you want to know [when custom software is worth it at all](/blog/build-vs-buy-custom-software), read that first; the answer is sometimes "it is not". The [cost calculator](/website-cost-calculator) shows which of the drivers apply to your project.
 
 ## The five drivers
 

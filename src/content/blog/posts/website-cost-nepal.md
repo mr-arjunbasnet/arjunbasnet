@@ -44,7 +44,7 @@ A business website in Nepal can cost NPR 15,000 or more than NPR 500,000, and bo
 
 ## The short answer
 
-A business website from me starts from **{{price:website}}**.
+A business website from me starts from **{{price:website}}**. For a range that fits your own website, answer a few questions in the [cost calculator](/website-cost-calculator).
 
 I am not the cheapest, and the market shows it. Two Nepali agencies that publish their 2026 figures give these ranges:
 

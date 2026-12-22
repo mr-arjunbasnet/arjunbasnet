@@ -45,6 +45,7 @@ export function buildLlmsTxt(): string {
     "",
     `- [Services](${SITE.url}/services): All ${SERVICE_COUNT} service lines. ${pricingSummary()}.`,
     `- [AI Trainer in Nepal](${SITE.url}/ai-trainer-nepal): AI training, workshops and seminars for students, professionals, educators and organisations.`,
+    `- [Website and app cost calculator](${SITE.url}/website-cost-calculator): free calculator for the cost of a website, online store, mobile app or custom software in Nepal, in NPR and USD, from Arjun Basnet's own starting prices.`,
     `- [E-commerce rules checker](${SITE.url}/ecommerce-rules-checker): free checklist of what Nepal's e-commerce Act 2081 and Directive 2082 ask of an online store.`,
     `- [Products](${SITE.url}/products): free, single-purpose software built by Arjun Basnet.`,
     `- [Melos Studio](${SITE.url}/product/melos): a free browser recording studio — record your voice and watch it drawn live.`,

@@ -13,6 +13,7 @@
 
 import { SERVICES } from "../src/content/services/index.ts";
 import { FAQS } from "../src/content/faq/index.ts";
+import { CALC_FAQS } from "../src/content/cost-calculator/index.ts";
 import {
   AI_TRAINER_PRIMARY_ANSWER,
   AI_TRAINER_ANSWERS,
@@ -129,6 +130,7 @@ for (const service of SERVICES) {
 }
 
 for (const faq of FAQS) checkFaq(faq, "faq");
+for (const faq of CALC_FAQS) checkFaq(faq, "cost-calculator");
 
 /*
  * The AI trainer pillar page runs the same answer-block spec as the services.

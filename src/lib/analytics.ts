@@ -42,7 +42,9 @@ type FunnelEvent =
   | "nav_cta_click"
   /* /assistant: opened from the floating orb; a message sent. */
   | "assistant_open"
-  | "assistant_message";
+  | "assistant_message"
+  /* Free tools: first interaction with a calculator or checker. */
+  | "tool_use";
 
 export type AnalyticsEvent = StudioEvent | FunnelEvent;
 

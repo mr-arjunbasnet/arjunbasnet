@@ -44,7 +44,7 @@ faqs:
 
 ## The short answer
 
-A mobile app from me starts from **{{price:mobileApp}}**.
+A mobile app from me starts from **{{price:mobileApp}}**. For a range that fits your own app, answer a few questions in the [cost calculator](/website-cost-calculator).
 
 [One Nepali software company](https://softbenz.com/blog/custom-mobile-app-development-nepal) publishes these ranges in its 2025 guide:
 

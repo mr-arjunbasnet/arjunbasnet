@@ -44,7 +44,7 @@ An online store costs more than a website with the same number of pages, because
 
 ## The short answer
 
-An online store from me starts from **{{price:onlineStore}}**.
+An online store from me starts from **{{price:onlineStore}}**. For a range that fits your own store, answer a few questions in the [cost calculator](/website-cost-calculator).
 
 For comparison, two Nepali agencies publish these 2026 figures:
 
