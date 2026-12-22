@@ -110,6 +110,12 @@ export interface Service {
   featured: boolean;
   /** From SERVICE_PRICES in site.ts. Omit to use the default STARTING_PRICE. */
   startingPrice?: { npr: number; usd: number };
+  /**
+   * For a service with no floor price ("quoted on requirement"). Replaces the
+   * "Starting from" line on every surface, and the Offer schema drops its
+   * price. Example: "Quoted per app, in USD".
+   */
+  priceNote?: string;
   publishedAt: string;
   /** ISO date — drives sitemap lastModified. */
   updatedAt: string;

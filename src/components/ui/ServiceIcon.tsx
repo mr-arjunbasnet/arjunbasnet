@@ -11,6 +11,7 @@ import {
   ShoppingBag,
   Wallet,
   Mountain,
+  ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
 
@@ -34,6 +35,7 @@ const ICONS: Record<string, LucideIcon> = {
   ShoppingBag,
   Wallet,
   Mountain,
+  ShieldCheck,
 };
 
 export default function ServiceIcon({

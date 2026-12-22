@@ -246,35 +246,45 @@ export function serviceSchema(service: Service): Json {
     },
     // Two offers, because schema.org allows one currency per Offer. NPR is the
     // local anchor and USD the international one; both state the entry-point
-    // floor, matching exactly what the page displays.
-    offers: [
-      {
-        "@type": "Offer",
-        priceCurrency: "NPR",
-        priceSpecification: {
-          "@type": "PriceSpecification",
-          priceCurrency: "NPR",
-          minPrice: price.npr,
-          valueAddedTaxIncluded: false,
-        },
-        availability: "https://schema.org/InStock",
-        url: absoluteUrl(`/contact?service=${service.slug}`),
-        description: `Starting from NPR ${price.npr.toLocaleString("en-US")}. Scoped and quoted per project.`,
-      },
-      {
-        "@type": "Offer",
-        priceCurrency: "USD",
-        priceSpecification: {
-          "@type": "PriceSpecification",
-          priceCurrency: "USD",
-          minPrice: price.usd,
-          valueAddedTaxIncluded: false,
-        },
-        availability: "https://schema.org/InStock",
-        url: absoluteUrl(`/contact?service=${service.slug}`),
-        description: `Starting from USD ${price.usd.toLocaleString("en-US")} for international engagements.`,
-      },
-    ],
+    // floor, matching exactly what the page displays. A service quoted on
+    // request (`priceNote`) states no figure, so it gets one Offer, no price.
+    offers: service.priceNote
+      ? [
+          {
+            "@type": "Offer",
+            availability: "https://schema.org/InStock",
+            url: absoluteUrl(`/contact?service=${service.slug}`),
+            description: `${service.priceNote}, after a look at the brief.`,
+          },
+        ]
+      : [
+          {
+            "@type": "Offer",
+            priceCurrency: "NPR",
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              priceCurrency: "NPR",
+              minPrice: price.npr,
+              valueAddedTaxIncluded: false,
+            },
+            availability: "https://schema.org/InStock",
+            url: absoluteUrl(`/contact?service=${service.slug}`),
+            description: `Starting from NPR ${price.npr.toLocaleString("en-US")}. Scoped and quoted per project.`,
+          },
+          {
+            "@type": "Offer",
+            priceCurrency: "USD",
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              priceCurrency: "USD",
+              minPrice: price.usd,
+              valueAddedTaxIncluded: false,
+            },
+            availability: "https://schema.org/InStock",
+            url: absoluteUrl(`/contact?service=${service.slug}`),
+            description: `Starting from USD ${price.usd.toLocaleString("en-US")} for international engagements.`,
+          },
+        ],
     ...(service.deliverables.length
       ? {
           hasOfferCatalog: {

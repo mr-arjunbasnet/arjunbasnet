@@ -117,14 +117,18 @@ export default async function ServicePage({
             >
               Request a quote
             </Button>
-            <p className="text-sm text-muted">
-              Starting from{" "}
-              <span className="font-medium text-fg">
-                {formatNpr(servicePrice(service).npr)}
-              </span>{" "}
-              <span className="text-muted">/</span>{" "}
-              <span className="font-medium text-fg">{formatUsd(servicePrice(service).usd)}</span>
-            </p>
+            {service.priceNote ? (
+              <p className="text-sm font-medium text-fg">{service.priceNote}</p>
+            ) : (
+              <p className="text-sm text-muted">
+                Starting from{" "}
+                <span className="font-medium text-fg">
+                  {formatNpr(servicePrice(service).npr)}
+                </span>{" "}
+                <span className="text-muted">/</span>{" "}
+                <span className="font-medium text-fg">{formatUsd(servicePrice(service).usd)}</span>
+              </p>
+            )}
           </div>
         </Container>
       </section>
