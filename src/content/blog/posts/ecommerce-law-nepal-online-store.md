@@ -70,7 +70,7 @@ The application asks for your business name, address and registration number, th
 
 - the registration certificate, with proof that it is current
 - proof that you own the domain, or a hosting agreement if you sell on another platform
-- a privacy policy and a return policy
+- a privacy policy and a return policy (the [store policy generator](/store-policy-generator) drafts both from your details)
 - proof of permission to issue electronic invoices, if you issue them
 - a system test report, if the government has issued a cyber security standard
 

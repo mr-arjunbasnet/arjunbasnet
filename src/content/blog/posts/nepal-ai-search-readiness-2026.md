@@ -157,7 +157,7 @@ Custom-built sites are the slowest group, with a median paint of 16.5 seconds ag
 
 The gap between the sample and "ready" is smaller than the numbers suggest, because most failures are defaults nobody changed.
 
-1. **Check `robots.txt` today**, with a cache-busting parameter, not through a dashboard. If a Cloudflare managed block is there, it is one setting. [How to get cited by ChatGPT and Perplexity](/blog/get-cited-by-chatgpt-perplexity) walks through the rest of the entity work.
+1. **Check `robots.txt` today**, with a cache-busting parameter, not through a dashboard, or run the [AI search checker](/ai-search-checker) on your home page. If a Cloudflare managed block is there, it is one setting. [How to get cited by ChatGPT and Perplexity](/blog/get-cited-by-chatgpt-perplexity) walks through the rest of the entity work.
 2. **Add an Organization schema and a meta description.** An afternoon's work on any CMS, and it lifts a site from the bottom half of the sample into the top third.
 3. **Fix images first, scripts second.** Resize, convert to WebP or AVIF, and delete every third-party script whose data nobody looked at last month. This is where most of the twelve seconds goes. The [technical SEO checklist](/blog/technical-seo-checklist-nepal) has the order.
 4. **If the page is empty without JavaScript, that is a rebuild conversation**, not a tweak. [Why sites do not rank](/blog/why-your-website-isnt-ranking-nepal) covers what a crawler actually sees.

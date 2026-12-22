@@ -23,15 +23,19 @@ re-litigate.
 
 ## Invariants
 
-1. **Exactly four dynamic routes: `/api/contact`, `/api/assistant`,
-   `/api/sagarmatha/[...path]` and `/api/agents/[...path]`.** Sagarmatha is
+1. **Exactly five dynamic routes: `/api/contact`, `/api/assistant`,
+   `/api/sagarmatha/[...path]`, `/api/agents/[...path]` and
+   `/api/tools/[...path]`.** Sagarmatha is
    the unlisted College session (AI or Not, quiz, results; pages are static
    HTML in `public/ai-training/sagarmatha-college/`, noindex). Agents is the
    AI-agent surface (PROJECT-CONTEXT §25): MCP at `/mcp`, A2A at `/a2a`,
    `/.well-known/search`, Markdown for any page on `Accept: text/markdown`,
-   and appointment requests, all rewritten onto it in `next.config.ts`. All
-   four are API routes and deliberate. Check the build route table after
-   any page change. A fifth `ƒ`, or a `ƒ` on a page, means something read
+   and appointment requests, all rewritten onto it in `next.config.ts`. Tools
+   holds server-side free tools (the AI search checker at
+   `/api/tools/ai-check`, which fetches visitor-typed URLs through the SSRF
+   guards in `src/lib/tools/safe-fetch.ts`). All five are API routes and
+   deliberate. Check the build route table after
+   any page change. A sixth `ƒ`, or a `ƒ` on a page, means something read
    `searchParams`, `cookies()`, or `headers()` in a page tree. `useSearchParams` in a client
    component needs a Suspense boundary or the page drops out of prerendering.
 

@@ -81,7 +81,7 @@ Fourteen checks, ordered so each one makes the next meaningful. Most sites here 
 - `FAQPage` where you have genuine questions and answers
 - `BreadcrumbList` on every page
 
-Validate at the Rich Results Test and validator.schema.org. Both are free and both catch different things.
+Validate everything at validator.schema.org. Google's Rich Results Test is still useful for the types Google shows as rich results, such as products and breadcrumbs, but Google stopped showing FAQ rich results in May 2026, so it no longer reports on `FAQPage`. The markup is still worth having, because it states your answers in a form machines can read.
 
 This is where the fastest remaining gains sit, precisely because most competitors here have no structured data at all.
 

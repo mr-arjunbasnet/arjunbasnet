@@ -1,8 +1,7 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/content/site";
 import { SERVICES } from "@/content/services/index";
-import { RULES_CHECKED_ON } from "@/content/ecommerce-rules/index";
-import { CALC_CHECKED_ON, CALC_ROUTE } from "@/content/cost-calculator/index";
+import { FREE_TOOLS, TOOLS_ROUTE } from "@/content/tools/index";
 import { getAllPostMeta } from "@/content/blog/index";
 
 /**
@@ -27,8 +26,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/ai-trainer-nepal"), changeFrequency: "monthly", priority: 0.95 },
     { url: absoluteUrl("/products"), changeFrequency: "monthly", priority: 0.7 },
     { url: absoluteUrl("/product/clipstack"), changeFrequency: "monthly", priority: 0.8 },
-    { url: absoluteUrl("/ecommerce-rules-checker"), lastModified: new Date(RULES_CHECKED_ON), changeFrequency: "monthly", priority: 0.85 },
-    { url: absoluteUrl(CALC_ROUTE), lastModified: new Date(CALC_CHECKED_ON), changeFrequency: "monthly", priority: 0.85 },
+    { url: absoluteUrl(TOOLS_ROUTE), changeFrequency: "monthly", priority: 0.85 },
+    ...FREE_TOOLS.map((t) => ({ url: absoluteUrl(t.route), lastModified: new Date(t.checkedOn), changeFrequency: "monthly" as const, priority: 0.85 })),
     { url: absoluteUrl("/work"), changeFrequency: "weekly", priority: 0.9 },
     { url: absoluteUrl("/about"), changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/research"), changeFrequency: "monthly", priority: 0.7 },

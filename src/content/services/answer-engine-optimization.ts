@@ -113,14 +113,14 @@ export const answerEngineOptimization: Service = {
       step: 4,
       title: "Validate and track",
       description:
-        "Run every page through the Rich Results Test, then monitor which questions start returning your page in answer surfaces.",
+        "Check every page's structured data in the Schema Markup Validator, then monitor which questions start returning your page in answer surfaces.",
       duration: "Ongoing",
     },
   ],
 
   outcomes: [
     "Answer blocks eligible for AI Overview and featured snippet selection",
-    "FAQPage schema validating clean on Google's Rich Results Test",
+    "FAQPage schema that validates cleanly and matches the visible answers word for word",
     "Brand visibility retained on queries that no longer produce clicks",
     "Content structured so generative engines can quote it accurately",
   ],
@@ -128,7 +128,7 @@ export const answerEngineOptimization: Service = {
   tools: [
     "Google Search Console",
     "Schema.org structured data",
-    "Rich Results Test",
+    "Schema Markup Validator",
     "llms.txt",
     "Claude API",
   ],
@@ -147,5 +147,5 @@ export const answerEngineOptimization: Service = {
     "digital-marketing",
   ],
   publishedAt: "2026-07-25",
-  updatedAt: "2026-07-25",
+  updatedAt: "2026-12-23",
 };

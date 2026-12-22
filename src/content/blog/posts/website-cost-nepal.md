@@ -88,7 +88,7 @@ Page count matters less than people expect. Five more pages in the same layout a
 
 | Yearly cost | What to expect |
 |---|---|
-| .com.np domain | Free, with your company registration or citizenship |
+| .com.np domain | Free, with your company registration or citizenship. The [cover letter generator](/np-domain-cover-letter) prepares the letter companies must upload |
 | .com domain | [About NPR 1,500 to 2,000](https://www.arjankc.com.np/blog/website-development-cost-nepal) |
 | Hosting | [About NPR 3,000 to 8,000 shared, NPR 15,000 to 40,000 cloud](https://www.arjankc.com.np/blog/website-development-cost-nepal) |
 | Paid themes and plugins | Depends on the build. Ask for a list with renewal prices |

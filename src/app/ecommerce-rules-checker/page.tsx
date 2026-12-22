@@ -67,6 +67,10 @@ export default function RulesCheckerPage() {
             <Link href={RULES_GUIDE_ROUTE as Route} className="font-medium text-primary hover:underline">
               the guide to Nepal&rsquo;s e-commerce law
             </Link>
+            . To draft the privacy and return policies the listing asks for, use the{" "}
+            <Link href={"/store-policy-generator" as Route} className="font-medium text-primary hover:underline">
+              store policy generator
+            </Link>
             .
           </p>
         </Container>

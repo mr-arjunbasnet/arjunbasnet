@@ -1,5 +1,6 @@
 import { SITE, pricingSummary } from "@/content/site";
 import { SERVICES, SERVICE_COUNT, serviceStartingFrom } from "@/content/services/index";
+import { FREE_TOOLS } from "@/content/tools/index";
 import { FAQS } from "@/content/faq/index";
 import { getAllPostMeta, CLUSTERS } from "@/content/blog/index";
 import { AI_TRAINER_PRIMARY_ANSWER, AI_TRAINER_ANSWERS, AI_TRAINER_FAQS, AI_TRAINER_META } from "@/content/ai-trainer/index";
@@ -45,8 +46,8 @@ export function buildLlmsTxt(): string {
     "",
     `- [Services](${SITE.url}/services): All ${SERVICE_COUNT} service lines. ${pricingSummary()}.`,
     `- [AI Trainer in Nepal](${SITE.url}/ai-trainer-nepal): AI training, workshops and seminars for students, professionals, educators and organisations.`,
-    `- [Website and app cost calculator](${SITE.url}/website-cost-calculator): free calculator for the cost of a website, online store, mobile app or custom software in Nepal, in NPR and USD, from Arjun Basnet's own starting prices.`,
-    `- [E-commerce rules checker](${SITE.url}/ecommerce-rules-checker): free checklist of what Nepal's e-commerce Act 2081 and Directive 2082 ask of an online store.`,
+    `- [Free tools](${SITE.url}/tools): free tools for getting a business online in Nepal and found by AI search.`,
+    ...FREE_TOOLS.map((t) => `- [${t.name}](${SITE.url}${t.route}): ${t.summary}`),
     `- [Products](${SITE.url}/products): free, single-purpose software built by Arjun Basnet.`,
     `- [Melos Studio](${SITE.url}/product/melos): a free browser recording studio — record your voice and watch it drawn live.`,
     `- [ClipStack](${SITE.url}/product/clipstack): a free, private clipboard history app for macOS 14+, built by Arjun Basnet.`,

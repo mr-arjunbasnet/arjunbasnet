@@ -88,7 +88,7 @@ Fix it in this order:
 
 A plain-text file at your site root summarising what your business does, in a form a model can read without parsing HTML.
 
-It is an emerging convention, not a ratified standard, and no vendor guarantees they read it. But it costs almost nothing and it removes ambiguity. Generate it from your actual content rather than hand-writing it — a hand-maintained file drifts out of date within months, and a stale summary is worse than none.
+It is an emerging convention, not a ratified standard, and no vendor guarantees they read it. But it costs almost nothing and it removes ambiguity. Generate it from your actual content rather than hand-writing it — a hand-maintained file drifts out of date within months, and a stale summary is worse than none. If your site has no build step that can do it, the [llms.txt generator](/llms-txt-generator) gives you a correct first version to keep up to date.
 
 ## How long it takes, and how to tell
 

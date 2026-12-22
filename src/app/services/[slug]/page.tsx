@@ -22,6 +22,8 @@ import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import CTA from "@/components/ui/CTA";
+import ToolCard from "@/components/tools/ToolCard";
+import { toolsForService } from "@/content/tools/index";
 import ServiceIcon from "@/components/ui/ServiceIcon";
 import AnimateIn from "@/components/ui/AnimateIn";
 import HeroBackground from "@/components/ui/HeroBackground";
@@ -73,6 +75,8 @@ export default async function ServicePage({
   // Posts that declare this service in `serviceSlugs`. Newest three: the
   // service page is the money page, and the posts are what earn its links.
   const posts = getPostsForService(service.slug).slice(0, 3);
+  // Free tools that lead into this service (src/content/tools).
+  const tools = toolsForService(service.slug);
 
   return (
     <>
@@ -157,6 +161,17 @@ export default async function ServicePage({
           </ul>
         </AnimateIn>
       </Section>
+
+      {/* ─── Free tools that lead into this service ─── */}
+      {tools.length > 0 && (
+        <Section border="top" size="md" label="Free tools">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            {tools.map((t) => (
+              <ToolCard key={t.slug} tool={t} />
+            ))}
+          </div>
+        </Section>
+      )}
 
       {/* ─── Process → also emitted as HowTo schema ─── */}
       <Section border="top" size="md" label="How it works">

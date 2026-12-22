@@ -14,6 +14,11 @@
 import { SERVICES } from "../src/content/services/index.ts";
 import { FAQS } from "../src/content/faq/index.ts";
 import { CALC_FAQS } from "../src/content/cost-calculator/index.ts";
+import { AI_CHECK_FAQS } from "../src/content/ai-checker/index.ts";
+import { NP_DOMAIN_FAQS } from "../src/content/np-domain/index.ts";
+import { STORE_POLICY_FAQS } from "../src/content/store-policy/index.ts";
+import { LLMS_TXT_FAQS } from "../src/content/llms-txt-tool/index.ts";
+import { FAQ_SCHEMA_FAQS } from "../src/content/faq-schema-tool/index.ts";
 import {
   AI_TRAINER_PRIMARY_ANSWER,
   AI_TRAINER_ANSWERS,
@@ -131,6 +136,11 @@ for (const service of SERVICES) {
 
 for (const faq of FAQS) checkFaq(faq, "faq");
 for (const faq of CALC_FAQS) checkFaq(faq, "cost-calculator");
+for (const faq of AI_CHECK_FAQS) checkFaq(faq, "ai-search-checker");
+for (const faq of NP_DOMAIN_FAQS) checkFaq(faq, "np-domain-cover-letter");
+for (const faq of STORE_POLICY_FAQS) checkFaq(faq, "store-policy-generator");
+for (const faq of LLMS_TXT_FAQS) checkFaq(faq, "llms-txt-generator");
+for (const faq of FAQ_SCHEMA_FAQS) checkFaq(faq, "faq-schema-generator");
 
 /*
  * The AI trainer pillar page runs the same answer-block spec as the services.

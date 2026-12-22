@@ -6,6 +6,7 @@ import { SITE, whatsappUrl } from "@/content/site";
 import { NAV_LINKS, SOCIAL_LINKS } from "@/content/nav";
 import { SERVICES } from "@/content/services/index";
 import { PRODUCTS } from "@/content/products/index";
+import { FREE_TOOLS } from "@/content/tools/index";
 import CurrentYear from "./CurrentYear";
 
 /*
@@ -34,7 +35,7 @@ export default function Footer() {
     <div className="mt-auto">
     <footer className="night relative z-10 -mt-[28px] rounded-t-[28px]">
       <div className="mx-auto max-w-6xl px-6 pt-16 pb-32 md:pb-10">
-        <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-[1.25fr_1fr_0.9fr_0.95fr_1.5fr] [&>*]:min-w-0">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.2fr_1fr_0.8fr_0.85fr_1.1fr_1.3fr] [&>*]:min-w-0">
           {/* Brand */}
           <div className="sm:col-span-2 lg:col-span-1">
             <Image src="/brand/logo/ARJUN_logo_stacked_reversed.svg" alt="ARJUN — From problem to solutions" width={180} height={170} unoptimized className="mb-5 h-auto w-[160px]" />
@@ -62,9 +63,14 @@ export default function Footer() {
             {PRODUCTS.map((p) => (
               <li key={p.slug}><Link href={p.href as Route} className={item}>{p.name}</Link></li>
             ))}
-            <li><Link href="/website-cost-calculator" className={item}>Website and app cost calculator</Link></li>
-            <li><Link href="/ecommerce-rules-checker" className={item}>Online store rules checker</Link></li>
             <li><Link href="/products" className={item}>All products</Link></li>
+          </Col>
+
+          <Col heading="Free tools">
+            {FREE_TOOLS.map((t) => (
+              <li key={t.slug}><Link href={t.route as Route} className={item}>{t.name}</Link></li>
+            ))}
+            <li><Link href="/tools" className={`${item} font-medium text-fg`}>All free tools</Link></li>
           </Col>
 
           <Col heading="Contact">

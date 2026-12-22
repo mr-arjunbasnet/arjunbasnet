@@ -21,10 +21,12 @@ export const NAV_LINKS: NavLink[] = [
   { href: "/services", label: "Services" },
   { href: "/ai-trainer-nepal", label: "AI Training" },
   { href: "/products", label: "Products" },
+  { href: "/tools", label: "Free Tools" },
   { href: "/work", label: "Work" },
   { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
   // Header holds seven; Research moved to the footer when Products arrived.
+  // Free Tools (2026-12-22) is the seventh.
   { href: "/research", label: "Research", footerOnly: true },
   { href: "/faq", label: "FAQ", footerOnly: true },
   { href: "/product/clipstack", label: "ClipStack for Mac", footerOnly: true },
