@@ -18,7 +18,7 @@ keyTakeaways:
   - "58% of the sites have no structured data at all, and no hospital or clinic in the sample has any. Only one site in a hundred carries FAQ schema."
   - "The median homepage weighs 3.1 MB and takes 12.2 seconds to paint its largest element on a simulated slow-4G connection. News sites and IT companies are the fastest sectors; banks and NGOs are the slowest."
   - "Sites on WordPress are more likely to have structured data (57%) than custom-built sites (30%), because a plugin adds it. Custom sites are also the slowest group, with a median paint of 16.5 seconds."
-serviceSlugs: ["generative-engine-optimization", "seo-services", "answer-engine-optimization", "web-development"]
+serviceSlugs: ["generative-engine-optimization", "seo-services", "answer-engine-optimization", "web-development", "travel-website-development"]
 heroImage:
   src: "/media/blog/nepal-ai-search-readiness-2026.jpg"
   alt: "A laptop and a printout showing data charts on an office desk"

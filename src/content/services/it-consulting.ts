@@ -5,7 +5,7 @@ export const itConsulting: Service = {
   name: "IT & Digital Consultation",
   navLabel: "IT Consulting",
   group: "advisory",
-  order: 11,
+  order: 12,
   featured: false,
   icon: "Compass",
   serviceType: "Information Technology Consulting",

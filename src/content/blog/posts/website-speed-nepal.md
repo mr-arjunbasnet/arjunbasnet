@@ -15,7 +15,7 @@ keyTakeaways:
   - "The usual causes are unglamorous: page-builder scripts, uncompressed images, too many webfonts, and third-party widgets."
   - "Static generation removes most of the problem by serving plain HTML rather than assembling pages per request."
   - "Speed is not only a ranking factor — visitors leave before they see anything, which no amount of ranking recovers."
-serviceSlugs: ["web-development", "seo-services"]
+serviceSlugs: ["web-development", "seo-services", "travel-website-development"]
 faqs:
   - id: "faq-test-properly"
     question: "How should we test speed properly?"
