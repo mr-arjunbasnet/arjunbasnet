@@ -3,6 +3,7 @@ title: "AI Training for Banks and Financial Institutions in Nepal: What NRB's AI
 seoTitle: "AI Training for Banks in Nepal: What NRB's Guidelines Expect"
 description: "Nepal Rastra Bank's AI Guidelines ask banks to train boards, management and staff, and to report it every year. Who needs what training, and how to evidence it."
 publishedAt: "2026-12-13"
+updatedAt: "2026-12-28"
 cluster: "ai-training"
 readingMinutes: 10
 tags: ["AI training", "banking", "Nepal Rastra Bank", "AI governance", "financial institutions", "Nepal"]
@@ -33,7 +34,7 @@ heroImage:
 faqs:
   - id: "faq-nrb-guidelines-final"
     question: "Are Nepal Rastra Bank's AI Guidelines final or still a draft?"
-    answer: "The document NRB published in December 2025 is titled Artificial Intelligence Guidelines, and the Kathmandu Post reported at the time that NRB had prepared it as a draft and sought feedback from stakeholders. I have not found a later, final version. Before you plan against it, check NRB's website and any circular from your supervision department for the current text."
+    answer: "The document NRB published in December 2025 is titled Artificial Intelligence Guidelines, and the Kathmandu Post reported at the time that NRB had prepared it as a draft and sought feedback from stakeholders. I have not found a later, final version. Separately, NRB's Risk Management Guidelines 2026, issued in September 2026, already require Class A, B and C institutions to use AI ethically and responsibly and to manage its added risks. Check NRB's website and any circular from your supervision department for the current text."
   - id: "faq-can-bank-staff-use-chatgpt"
     question: "Can bank staff in Nepal use ChatGPT or Claude at work?"
     answer: "The NRB guidelines permit internal use of third-party AI tools for tasks such as drafting documents, summarising or analysing information, and do not treat it as outsourcing. The condition is that the bank's own governance, risk and compliance policies apply. In practice that means approved tools, approved accounts, and a clear rule that customer data never goes into a personal AI account."
@@ -48,6 +49,8 @@ faqs:
 Most AI training in Nepal is sold as productivity: write faster, summarise better, save hours. For banks and other financial institutions there is now a second reason, and it is not optional in the same way. **Nepal Rastra Bank expects licensed institutions to train their people on AI, and to say so in an annual report.**
 
 In December 2025 NRB's Banks and Financial Institutions Regulation Department issued its *Artificial Intelligence Guidelines*. The *Kathmandu Post* reported then that the central bank had prepared them as a draft and was seeking feedback from stakeholders. I have not found a later, final version, so check NRB's site for the current text before you plan against it. But the direction is clear, and the training section is short enough to quote.
+
+One AI rule has already gone further. NRB's [Risk Management Guidelines 2026](https://www.nrb.org.np/contents/uploads/2026/09/Risk-Management-Guidelines-2026.pdf), issued in September 2026 for Class A, B and C institutions, include AI in technology risk. I cover that below.
 
 This post explains what the guidelines expect on training, who in a bank needs which kind, and how to keep the evidence your annual report will ask for. I am an AI trainer, not a lawyer or a compliance officer. Read this alongside your own compliance team's interpretation.
 
@@ -70,6 +73,16 @@ Three things follow from that.
 3. **It is ongoing.** "Keep … informed" about "evolving regulations" implies refreshers, not a single event.
 
 The annual report template makes it auditable. Section 4(e) of Annex A asks: *AI-Related Training and Awareness Programs Conducted (Yes/No)*, and if yes, the frequency, the target audience and the last training date.
+
+## What the September 2026 risk guidelines add
+
+NRB's *Risk Management Guidelines 2026* are a separate document. They set minimum standards for managing risk in commercial banks, development banks and finance companies, and they place AI under technology risk. Section 7.3(f) says:
+
+> Financial institutions must ensure ethical and responsible use of futuristic technologies such as Artificial Intelligence (AI) and Machine Learning in the institution and identify and mitigate potential additional risk exposures associated with them.
+
+The same section asks for a cybersecurity culture built "through training and awareness programs" (7.3(a)), and for policies that cover user training and awareness (7.3(c)).
+
+In practice, a Class A, B or C institution should not wait for a final version of the AI Guidelines before it starts. AI already belongs in its technology risk work, and staff training is part of that. The document is addressed to A, B and C class institutions, so microfinance institutions and payment companies should ask their own supervision department what applies to them.
 
 ## Who needs which training
 
@@ -159,4 +172,4 @@ Be clear about this before you hire anyone, including me.
 
 The [sample one-day syllabus](/blog/ai-training-syllabus-nepal) shows what the hands-on staff day looks like, and the programme formats I run are on the [AI trainer in Nepal](/ai-trainer-nepal) page.
 
-*Sources: Nepal Rastra Bank, Banks and Financial Institutions Regulation Department, Artificial Intelligence Guidelines, December 2025 (sections 4.1, 5.1–5.3, 6.1, 7, 8, 10, 11 and Annex A); "Nepal Rastra Bank drafts AI guideline for banks and digital payment firms", Kathmandu Post, 12 December 2025. Read 13 December 2026.*
+*Sources: Nepal Rastra Bank, Banks and Financial Institutions Regulation Department, Artificial Intelligence Guidelines, December 2025 (sections 4.1, 5.1–5.3, 6.1, 7, 8, 10, 11 and Annex A); "Nepal Rastra Bank drafts AI guideline for banks and digital payment firms", Kathmandu Post, 12 December 2025, both read 13 December 2026; Nepal Rastra Bank, Risk Management Guidelines 2026 (section 7.3), read 28 December 2026.*

@@ -2,6 +2,7 @@
 title: "AI Training for Teachers in Nepal: 76% Already Use It. Here Is What Training Should Add"
 description: "Most Nepali teachers already use AI, mostly self-taught. What the 2026 study found, what teacher AI training should cover, and a one-page school AI policy."
 publishedAt: "2026-10-25"
+updatedAt: "2026-12-28"
 cluster: "ai-training"
 readingMinutes: 9
 tags: ["AI training", "teachers", "schools", "education", "AI policy", "Nepal"]
@@ -78,9 +79,9 @@ There is training activity, but it is small and scattered:
 
 - **NAST** ran a full-day trial training for science teachers on ChatGPT, Gemini and DeepSeek, focused on teaching materials and model question papers. Teachers from Chandragiri and Tokha took part, and the stated plan is a standard format with nationwide rollout where possible (*CollegeNP*, November 2025).
 - **The Rotary Club of Yala's AI4PEN project** began a 40-hour, ten-week programme for 25 teachers at a public secondary school in Godawari, Lalitpur, in August 2026.
-- **The Curriculum Development Centre** is revising the Grade 1–12 curriculum. A task force formed in April 2026 has twelve thematic committees, one of them on AI and ICT (*Kathmandu Post*, September 2026). No AI syllabus had been published at the time of writing.
+- **The Curriculum Development Centre** is revising the Grade 1–12 curriculum. A task force formed in April 2026 has twelve thematic committees, one of them on AI and ICT (*Kathmandu Post*, September 2026). A draft was being prepared in late November (*ShareSansar*). I have not found a published AI syllabus.
 
-What does not yet exist, as far as I could find, is **published national guidance on AI use in schools or exams** from the ministry, the CDC or the NEB. The research lead noted that even the 2025 National AI Policy is almost silent on education. Until guidance arrives, each school is setting its own rules, or none.
+What does not yet exist, as far as I could find, is **published national guidance on AI use in schools or exams** from the ministry, the CDC or the NEB. The 2025 National AI Policy calls for AI subjects in school and university curricula and for AI literacy from basic education up, but it does not tell teachers how to use AI in class or in exams. The research lead also sees a policy gap on AI in education. Until guidance arrives, each school is setting its own rules, or none.
 
 ## What self-taught use misses
 
@@ -153,4 +154,4 @@ Be honest about this before booking anyone, including me:
 
 When a school does want outside help, it is usually for three things: a structured session that covers safe use and assessment properly, a facilitator for the policy discussion, and a follow-up a month later. That is the format on the [AI training for schools in Nepal](/ai-training-schools-nepal) page, and the wider programme options are on [AI training in Nepal](/ai-training-nepal).
 
-*Sources: Bhogendra Lamichhane, "Nepali teachers have found their way to AI. Can our education system keep up?", Kathmandu Post, 2 October 2026; Anish Ghimire's interview with Dr Rhonda Zelezny-Green, ekantipur, 21 August 2026; Sudeep Kaini, "Nepal begins overhaul of school curriculum with AI and indigenous knowledge in focus", Kathmandu Post, 14 September 2026; CollegeNP on NAST teacher training, November 2025; Rotary Club of Yala, AI4PEN project page; UNESCO, Guidance for generative AI in education and research (2023) and AI competency framework for teachers (2024); OpenAI, Anthropic and Google terms, checked October 2026.*
+*Sources: Bhogendra Lamichhane, "Nepali teachers have found their way to AI. Can our education system keep up?", Kathmandu Post, 2 October 2026; Anish Ghimire's interview with Dr Rhonda Zelezny-Green, ekantipur, 21 August 2026; Sudeep Kaini, "Nepal begins overhaul of school curriculum with AI and indigenous knowledge in focus", Kathmandu Post, 14 September 2026; ShareSansar, 26 November 2026, on the curriculum draft; National Artificial Intelligence Policy, 2082, official English text; CollegeNP on NAST teacher training, November 2025; Rotary Club of Yala, AI4PEN project page; UNESCO, Guidance for generative AI in education and research (2023) and AI competency framework for teachers (2024); OpenAI, Anthropic and Google terms, checked October 2026.*
