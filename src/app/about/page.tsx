@@ -101,16 +101,16 @@ export default function About() {
     <>
       <JsonLd data={aboutSchema} id="ld-about" />
       <JsonLd data={breadcrumbSchema} id="ld-breadcrumb-about" />
-      {/* Header */}
+      {/* Header. No AnimateIn here: it hid the largest text until hydration. */}
       <section className="max-w-6xl mx-auto px-6 pt-16 pb-12 md:pt-20 md:pb-16">
-        <AnimateIn>
+        <div>
           <p className="text-xs font-semibold uppercase tracking-widest text-muted mb-4">
             About
           </p>
-        </AnimateIn>
+        </div>
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-10 items-start">
           <div>
-            <AnimateIn delay={0.1}>
+            <div>
               <h1
                 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[0.95] text-fg mb-6"
               >
@@ -120,8 +120,8 @@ export default function About() {
                 <br />
                 Researcher.
               </h1>
-            </AnimateIn>
-            <AnimateIn delay={0.2}>
+            </div>
+            <div>
               <div className="flex items-center gap-1.5 mb-3">
                 <MapPin size={13} className="text-primary" />
                 <span className="text-sm text-muted">Kathmandu, Nepal</span>
@@ -143,18 +143,18 @@ export default function About() {
                   className="group-hover:translate-x-1 transition-transform"
                 />
               </Link>
-            </AnimateIn>
+            </div>
           </div>
 
           {/* Tool orbit */}
-          <AnimateIn delay={0.18} direction="left">
+          <div>
             <div className="relative">
               <ToolOrbit />
               <p className="text-center mt-4 text-[10px] font-semibold uppercase tracking-widest text-muted">
                 AI · Automation · Project Delivery
               </p>
             </div>
-          </AnimateIn>
+          </div>
         </div>
 
         {/* Quick facts */}

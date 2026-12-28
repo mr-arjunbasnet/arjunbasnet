@@ -119,10 +119,9 @@ export default function RootLayout({
       className={`${montserrat.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
-        {/* GA resolves on every page; opening the connection early recovers
-            roughly 190ms of DNS + TLS on first paint. */}
-        <link rel="preconnect" href="https://www.googletagmanager.com" />
-        <link rel="preconnect" href="https://www.google-analytics.com" />
+        {/* No preconnect to Google here: next/script already preloads gtag.js,
+            and link checkers report the bare googletagmanager.com URL as a
+            404 on every page. */}
         {/* Agent discovery: the ARD capability manifest (src/lib/agents). */}
         <link rel="ai-catalog" href="/.well-known/ai-catalog.json" />
       </head>

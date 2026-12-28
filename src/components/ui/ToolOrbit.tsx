@@ -1,30 +1,33 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 
-type Tool = { name: string; icon: string; category: string; color?: string };
+/**
+ * Logos are committed in public/media/tool-logos/ rather than hot-linked from
+ * api.iconify.design: that API stopped answering the `set:name` URL form and
+ * all 14 logos 404ed. Motion is CSS (globals.css), so this is a server
+ * component and /about no longer downloads framer-motion.
+ */
+type Tool = { name: string; icon: string };
 
 // Inner ring — AI & automation core
 const innerTools: Tool[] = [
-  { name: "Claude", icon: "logos:claude", category: "AI" },
-  { name: "n8n", icon: "simple-icons:n8n", color: "EA4B71", category: "Automation" },
-  { name: "OpenAI", icon: "logos:openai-icon", category: "AI" },
-  { name: "Python", icon: "logos:python", category: "Code" },
-  { name: "TensorFlow", icon: "logos:tensorflow", category: "ML" },
-  { name: "PyTorch", icon: "logos:pytorch-icon", category: "ML" },
+  { name: "Claude", icon: "claude" },
+  { name: "n8n", icon: "n8n" },
+  { name: "OpenAI", icon: "openai-icon" },
+  { name: "Python", icon: "python" },
+  { name: "TensorFlow", icon: "tensorflow" },
+  { name: "PyTorch", icon: "pytorch-icon" },
 ];
 
 // Outer ring — delivery, PM & product
 const outerTools: Tool[] = [
-  { name: "Next.js", icon: "logos:nextjs-icon", category: "Web" },
-  { name: "React", icon: "logos:react", category: "Web" },
-  { name: "Figma", icon: "logos:figma", category: "Design" },
-  { name: "Notion", icon: "logos:notion-icon", category: "PM" },
-  { name: "Jira", icon: "logos:jira", category: "PM" },
-  { name: "Confluence", icon: "logos:confluence", category: "PM" },
-  { name: "Slack", icon: "logos:slack-icon", category: "Comms" },
-  { name: "GitHub", icon: "logos:github-icon", category: "Code" },
+  { name: "Next.js", icon: "nextjs-icon" },
+  { name: "React", icon: "react" },
+  { name: "Figma", icon: "figma" },
+  { name: "Notion", icon: "notion-icon" },
+  { name: "Jira", icon: "jira" },
+  { name: "Confluence", icon: "confluence" },
+  { name: "Slack", icon: "slack-icon" },
+  { name: "GitHub", icon: "github-icon" },
 ];
 
 function ToolBadge({ tool }: { tool: Tool }) {
@@ -32,13 +35,12 @@ function ToolBadge({ tool }: { tool: Tool }) {
     <div className="relative bg-white rounded-2xl shadow-md border border-border flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 hover:scale-110 hover:shadow-xl hover:border-primary transition-all duration-300 cursor-pointer group">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={`https://api.iconify.design/${tool.icon}.svg${tool.color ? `?color=%23${tool.color}` : ""}`}
+        src={`/media/tool-logos/${tool.icon}.svg`}
+        width={24}
+        height={24}
         alt={tool.name}
         loading="lazy"
         className="w-5 h-5 sm:w-6 sm:h-6 object-contain"
-        onError={(e) => {
-          (e.currentTarget as HTMLImageElement).style.display = "none";
-        }}
       />
       <span className="absolute top-full mt-2 left-1/2 -translate-x-1/2 text-[10px] font-semibold text-fg bg-bg border border-border px-2 py-0.5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-30 pointer-events-none shadow-sm">
         {tool.name}
@@ -67,44 +69,26 @@ export default function ToolOrbit() {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[55%] h-[55%] rounded-full border border-dashed border-border" />
 
       {/* Pulse rings around center */}
-      <motion.div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-full bg-primary/10 z-0"
-        animate={{ scale: [1, 1.8, 1], opacity: [0.5, 0, 0.5] }}
-        transition={{ duration: 3.4, repeat: Infinity, ease: "easeOut" }}
-      />
-      <motion.div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 rounded-full bg-primary/10 z-0"
-        animate={{ scale: [1, 2, 1], opacity: [0.4, 0, 0.4] }}
-        transition={{ duration: 3.4, repeat: Infinity, ease: "easeOut", delay: 1.7 }}
+      <div className="orbit-pulse absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-full bg-primary/10 z-0" />
+      <div
+        className="orbit-pulse absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 rounded-full bg-primary/10 z-0"
+        style={{ animationDelay: "1.7s" }}
       />
 
       {/* Center: AI orb */}
-      <motion.div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 rounded-full bg-gradient-to-br from-primary via-primary-light to-primary flex items-center justify-center z-20"
-        style={{ boxShadow: "0 12px 40px rgba(91,75,219,0.4), inset 0 -2px 6px rgba(0,0,0,0.2)" }}
-        whileHover={{ scale: 1.08 }}
-        animate={{
-          boxShadow: [
-            "0 12px 40px rgba(91,75,219,0.4), inset 0 -2px 6px rgba(0,0,0,0.2)",
-            "0 12px 50px rgba(91,75,219,0.6), inset 0 -2px 6px rgba(0,0,0,0.2)",
-            "0 12px 40px rgba(91,75,219,0.4), inset 0 -2px 6px rgba(0,0,0,0.2)",
-          ],
-        }}
-        transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+      <div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 rounded-full bg-gradient-to-br from-primary via-primary-light to-primary flex items-center justify-center z-20 hover:scale-[1.08] transition-transform duration-300"
+        style={{ boxShadow: "0 12px 44px rgba(91,75,219,0.5), inset 0 -2px 6px rgba(0,0,0,0.2)" }}
       >
-        <motion.div
-          animate={{ rotate: [0, 8, -8, 0], scale: [1, 1.08, 1] }}
-          transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-        >
+        <div className="orbit-wobble">
           <Sparkles size={32} className="text-white" strokeWidth={1.8} />
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
 
       {/* Inner ring — clockwise */}
-      <motion.div
-        className="absolute inset-0 z-10"
-        animate={{ rotate: 360 }}
-        transition={{ duration: 45, repeat: Infinity, ease: "linear" }}
+      <div
+        className="hero-spin absolute inset-0 z-10"
+        style={{ animationDuration: "45s" }}
       >
         {innerTools.map((tool, i) => {
           const angle = (i / innerTools.length) * Math.PI * 2 - Math.PI / 2;
@@ -117,22 +101,21 @@ export default function ToolOrbit() {
               className="absolute -translate-x-1/2 -translate-y-1/2"
               style={{ left: `${x}%`, top: `${y}%` }}
             >
-              <motion.div
-                animate={{ rotate: -360 }}
-                transition={{ duration: 45, repeat: Infinity, ease: "linear" }}
+              <div
+                className="hero-spin"
+                style={{ animationDuration: "45s", animationDirection: "reverse" }}
               >
                 <ToolBadge tool={tool} />
-              </motion.div>
+              </div>
             </div>
           );
         })}
-      </motion.div>
+      </div>
 
       {/* Outer ring — counter-clockwise */}
-      <motion.div
-        className="absolute inset-0 z-10"
-        animate={{ rotate: -360 }}
-        transition={{ duration: 65, repeat: Infinity, ease: "linear" }}
+      <div
+        className="hero-spin absolute inset-0 z-10"
+        style={{ animationDuration: "65s", animationDirection: "reverse" }}
       >
         {outerTools.map((tool, i) => {
           const angle = (i / outerTools.length) * Math.PI * 2 - Math.PI / 2;
@@ -145,16 +128,16 @@ export default function ToolOrbit() {
               className="absolute -translate-x-1/2 -translate-y-1/2"
               style={{ left: `${x}%`, top: `${y}%` }}
             >
-              <motion.div
-                animate={{ rotate: 360 }}
-                transition={{ duration: 65, repeat: Infinity, ease: "linear" }}
+              <div
+                className="hero-spin"
+                style={{ animationDuration: "65s" }}
               >
                 <ToolBadge tool={tool} />
-              </motion.div>
+              </div>
             </div>
           );
         })}
-      </motion.div>
+      </div>
     </div>
   );
 }

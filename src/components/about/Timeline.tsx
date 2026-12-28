@@ -1,7 +1,7 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { useInView } from "@/components/ui/useInView";
 import { GraduationCap, Briefcase } from "lucide-react";
 
 type TimelineItemType = {
@@ -79,19 +79,22 @@ function TimelineCard({
   index: number;
   isLeft: boolean;
 }) {
-  const ref = useRef(null);
+  const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
   const isEdu = item.type === "education";
 
   return (
-    <motion.div
+    <div
       ref={ref}
       // Rises, never slides: a sideways offset sat 28px past the viewport edge
       // until scrolled into view and made every phone wobble horizontally.
-      initial={{ opacity: 0, y: 18 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-      className={`border border-border rounded-xl p-5 bg-bg hover:shadow-md transition-shadow duration-300 ${
+      style={{
+        opacity: inView ? 1 : 0,
+        transform: inView ? "none" : "translateY(18px)",
+        transition:
+          "opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s, box-shadow 0.3s",
+      }}
+      className={`border border-border rounded-xl p-5 bg-bg hover:shadow-md ${
         isEdu
           ? "border-l-[3px] border-l-primary"
           : "border-l-[3px] border-l-primary"
@@ -133,7 +136,7 @@ function TimelineCard({
       <p className="text-xs text-muted leading-relaxed">{item.description}</p>
 
       <p className="text-[10px] text-muted mt-3 font-medium">{item.period}</p>
-    </motion.div>
+    </div>
   );
 }
 
@@ -144,16 +147,19 @@ function TimelineNode({
   item: TimelineItemType;
   index: number;
 }) {
-  const ref = useRef(null);
+  const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
   const isEdu = item.type === "education";
 
   return (
     <div className="flex flex-col items-center" ref={ref}>
-      <motion.div
-        initial={{ scale: 0, opacity: 0 }}
-        animate={inView ? { scale: 1, opacity: 1 } : {}}
-        transition={{ duration: 0.4, delay: 0.05, type: "spring", stiffness: 200 }}
+      <div
+        style={{
+          opacity: inView ? 1 : 0,
+          transform: inView ? "none" : "scale(0)",
+          transition:
+            "opacity 0.4s ease-out 0.05s, transform 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) 0.05s",
+        }}
         className={`relative w-9 h-9 rounded-full flex items-center justify-center z-10 shadow-md ${
           isEdu ? "bg-primary" : "bg-primary"
         }`}
@@ -166,23 +172,19 @@ function TimelineNode({
 
         {/* Pulse ring */}
         {index === items.length - 1 && (
-          <motion.div
-            className="absolute inset-0 rounded-full bg-primary opacity-40"
-            animate={{ scale: [1, 1.8], opacity: [0.4, 0] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut" }}
+          <div
+            className="timeline-ping absolute inset-0 rounded-full bg-primary opacity-40"
           />
         )}
-      </motion.div>
+      </div>
 
       {/* Year label */}
-      <motion.span
-        initial={{ opacity: 0 }}
-        animate={inView ? { opacity: 1 } : {}}
-        transition={{ duration: 0.4, delay: 0.2 }}
+      <span
+        style={{ opacity: inView ? 1 : 0, transition: "opacity 0.4s 0.2s" }}
         className="text-[10px] font-bold text-muted mt-2 tracking-wider"
       >
         {item.year}
-      </motion.span>
+      </span>
     </div>
   );
 }
