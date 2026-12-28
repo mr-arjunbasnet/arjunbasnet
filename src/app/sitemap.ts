@@ -3,6 +3,8 @@ import { absoluteUrl } from "@/content/site";
 import { SERVICES } from "@/content/services/index";
 import { FREE_TOOLS, TOOLS_ROUTE } from "@/content/tools/index";
 import { getAllPostMeta } from "@/content/blog/index";
+import { SECTORS } from "@/content/training/sectors/index";
+import { COURSES, courseRoute } from "@/content/courses/index";
 
 /**
  * Generated from the content layer rather than hand-maintained.
@@ -24,6 +26,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Pillar page for the AI training entity. High priority: it is the target
     // the AI-cluster posts link up to.
     { url: absoluteUrl("/ai-trainer-nepal"), changeFrequency: "monthly", priority: 0.95 },
+    // AI Training and AI Courses hubs (docs/reference/ai-training-courses-guide.md).
+    { url: absoluteUrl("/ai-training-nepal"), changeFrequency: "monthly", priority: 0.95 },
+    { url: absoluteUrl("/ai-courses-nepal"), changeFrequency: "monthly", priority: 0.9 },
     { url: absoluteUrl("/products"), changeFrequency: "monthly", priority: 0.7 },
     { url: absoluteUrl("/product/clipstack"), changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl(TOOLS_ROUTE), changeFrequency: "monthly", priority: 0.85 },
@@ -53,5 +58,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...postRoutes];
+  const learningRoutes: MetadataRoute.Sitemap = [
+    ...SECTORS.map((s) => ({ url: absoluteUrl(s.route), lastModified: new Date(s.updatedAt), changeFrequency: "monthly" as const, priority: 0.85 })),
+    ...COURSES.map((c) => ({ url: absoluteUrl(courseRoute(c.slug)), lastModified: new Date(c.updatedAt), changeFrequency: "monthly" as const, priority: 0.85 })),
+  ];
+
+  return [...staticRoutes, ...serviceRoutes, ...learningRoutes, ...postRoutes];
 }

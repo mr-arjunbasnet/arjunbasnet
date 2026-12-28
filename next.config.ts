@@ -163,13 +163,11 @@ const nextConfig: NextConfig = {
       { source: "/sagarmatha", destination: "/ai-training/sagarmatha-college", permanent: false },
       // The owner himself typed this spelling; visitors will too.
       { source: "/ai-trainer-in-nepal", destination: "/ai-trainer-nepal", permanent: true },
-      { source: "/ai-training", destination: "/ai-trainer-nepal", permanent: true },
-      // Live for a few hours on 2026-10-01, then withdrawn; 404 since. Temporary
-      // on purpose: DELETE each line when its page ships, or it hides the page.
-      { source: "/ai-training-nepal", destination: "/ai-trainer-nepal", permanent: false },
-      { source: "/ai-training-schools-nepal", destination: "/ai-trainer-nepal", permanent: false },
-      { source: "/ai-courses-nepal", destination: "/ai-trainer-nepal", permanent: false },
-      { source: "/ai-courses/ai-fundamentals", destination: "/ai-trainer-nepal", permanent: false },
+      // Retargeted 2026-09-22: /ai-training-nepal is now the training hub.
+      { source: "/ai-training", destination: "/ai-training-nepal", permanent: true },
+      { source: "/ai-training-in-nepal", destination: "/ai-training-nepal", permanent: true },
+      { source: "/ai-courses", destination: "/ai-courses-nepal", permanent: true },
+      { source: "/ai-courses-in-nepal", destination: "/ai-courses-nepal", permanent: true },
     ];
   },
 };

@@ -19,7 +19,7 @@ export interface NavLink {
 
 export const NAV_LINKS: NavLink[] = [
   { href: "/services", label: "Services" },
-  { href: "/ai-trainer-nepal", label: "AI Training" },
+  { href: "/ai-training-nepal", label: "AI Training" },
   { href: "/products", label: "Products" },
   { href: "/tools", label: "Free Tools" },
   { href: "/work", label: "Work" },
@@ -29,6 +29,8 @@ export const NAV_LINKS: NavLink[] = [
   // Free Tools (2026-12-22) is the seventh.
   { href: "/research", label: "Research", footerOnly: true },
   { href: "/faq", label: "FAQ", footerOnly: true },
+  { href: "/ai-courses-nepal", label: "AI Courses", footerOnly: true },
+  { href: "/ai-trainer-nepal", label: "AI Trainer", footerOnly: true },
   { href: "/product/clipstack", label: "ClipStack for Mac", footerOnly: true },
   { href: "/contact", label: "Contact" },
 ];
